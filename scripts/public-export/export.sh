@@ -22,5 +22,19 @@ while IFS= read -r pat; do
   found="$(grep -rIlE -- "$pat" "$out" 2>/dev/null || true)"   # grep exits 1 on "nothing found": that is the good case
   if [ -n "$found" ]; then n=$(printf '%s\n' "$found" | wc -l | tr -d ' '); hits=$((hits + n)); echo "DENY  $n files match: $pat"; printf '%s\n' "$found" | sed "s#^$out/#        #"; fi
 done < "$here/deny.txt"
+# Pictures and other media. grep -I above skips binary files, so they get their own two checks:
+#  1. allow-list: media may only sit in the folders named here (docs/assets = screenshots taken from the demo
+#     harness on invented data; apps/web/public/brand = the logo). Anywhere else fails the scan.
+#  2. the same deny patterns are run over the readable text inside each file (PNG text chunks, EXIF, XMP).
+media="$(cd "$out" && find . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' -o -iname '*.webp' -o -iname '*.pdf' -o -iname '*.mp4' -o -iname '*.mov' -o -iname '*.heic' \) | sed 's#^\./##' | sort)"
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  case "$f" in docs/assets/*.png|apps/web/public/brand/*) ;; *) hits=$((hits + 1)); echo "DENY  media outside the allowed folders: $f";; esac
+  while IFS= read -r pat; do
+    case "$pat" in ''|\#*) continue;; esac
+    if strings -n 4 "$out/$f" | grep -qE -- "$pat"; then hits=$((hits + 1)); echo "DENY  text inside $f matches: $pat"; fi
+  done < "$here/deny.txt"
+done <<< "$media"
+echo "media checked: $(printf '%s\n' "$media" | grep -c . || true) files (allowed: docs/assets/*.png, apps/web/public/brand/*)"
 if [ "$hits" != "0" ]; then echo "SCAN FAILED: $hits file matches. Do not publish this copy."; exit 2; fi
 echo "SCAN CLEAN"
