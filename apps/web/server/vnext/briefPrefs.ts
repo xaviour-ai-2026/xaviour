@@ -130,6 +130,9 @@ export async function calibrationSave(user: AuthenticatedUser, body: unknown, en
   const iso = new Date(now).toISOString();
   if (b.later === true) { await setPref(user, { briefCalibration: { laterAt: iso } }, now); return { status: 200, body: { ok: true } }; }
   if (b.finish === true) { await setPref(user, { briefCalibration: { doneAt: iso } }, now); return { status: 200, body: { ok: true } }; }
+  // XAV-101: these two are the owner's own consent (search all of Gmail; archive in Gmail on Done). A connected app's
+  // token may not give or withdraw them: only a full session (the browser or the iOS sign-in) can.
+  if ((typeof b.askGmail === "boolean" || typeof b.follow === "boolean") && user.scopes != null) return { status: 403, body: { error: "insufficient_scope" } };
   if (typeof b.askGmail === "boolean") { await setPref(user, { askGmail: askGmailRecord(b.askGmail, now) }, now); return { status: 200, body: { ok: true, askGmail: b.askGmail } }; }   // the Ask notice's answer, and its Settings switch
   if (typeof b.follow === "boolean") { await setPref(user, { gmailFollow: b.follow }, now); return { status: 200, body: { ok: true, follow: b.follow } }; }   // the one-time notice's answer, and the Settings switch
   if (b.level !== undefined) {

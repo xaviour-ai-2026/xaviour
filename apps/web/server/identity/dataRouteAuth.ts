@@ -20,7 +20,7 @@
  *     credential request: the cookie wins (it is the first transport tried),
  *     exactly as on every other authenticated route.
  */
-import { resolveUser, type AuthenticatedUser } from "./index";
+import { resolveUser, scopeDenied, type AuthenticatedUser } from "./index";
 import { rejectCrossOrigin } from "./sameOrigin";
 
 export type DataAuthorization = { user: AuthenticatedUser; transport: "cookie" | "bearer" } | { error: Response };
@@ -40,6 +40,7 @@ export async function authorizeDataRequest(request: Request, opts: { mutation: b
     if (denied) return { error: denied };
   }
   const user = await resolveUser(request);
-  if (!user) return { error: Response.json({ error: "No session." }, { status: 401 }) };
+  // XAV-101: a valid app token outside its scopes is told so; everything else is "no session" as before.
+  if (!user) return { error: scopeDenied(request) ? Response.json({ error: "insufficient_scope" }, { status: 403 }) : Response.json({ error: "No session." }, { status: 401 }) };
   return { user, transport: transportOf(request) };
 }

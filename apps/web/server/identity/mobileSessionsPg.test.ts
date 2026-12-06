@@ -84,4 +84,30 @@ describe("mobile_sessions under RLS (local Postgres)", () => {
     now += 31 * 24 * 60 * 60 * 1000;
     assert.equal(await sessions.resolve(a.token), null);
   });
+
+  // XAV-101 (migration 0031): scopes at rest, the owner's list, owner-only revocation, and the database's own check.
+  it("scopes round-trip; a full session stays NULL; list and revoke are the owner's only", async () => {
+    const me = { tenantId: TA, userId: `u-${TA}` };
+    const app = await sessions.mint(me, "lumen", ["read", "act"]);
+    const phone = await sessions.mint(me);
+    assert.deepEqual((await sessions.resolve(app.token))?.scopes, ["read", "act"]);
+    assert.equal((await sessions.resolve(phone.token))?.scopes, undefined);
+    const raw = await admin.query("SELECT client, scopes FROM mobile_sessions WHERE tenant_id = $1 ORDER BY client", [TA]);
+    assert.deepEqual(raw.rows, [{ client: "ios", scopes: null }, { client: "lumen", scopes: ["read", "act"] }]);
+    const list = await sessions.listActive(me, "lumen");
+    assert.deepEqual(list.map((t) => t.id), [app.sessionId]);
+    assert.ok(!("tokenHash" in list[0]!));
+    assert.equal(await sessions.revokeById({ tenantId: TB, userId: `u-${TB}` }, app.sessionId), false, "another tenant: nothing revoked");
+    assert.equal(await sessions.revokeById({ tenantId: TA, userId: "u-someone-else" }, app.sessionId), false, "another user: nothing revoked");
+    assert.ok(await sessions.resolve(app.token));
+    assert.equal(await sessions.revokeById(me, app.sessionId), true);
+    assert.equal(await sessions.resolve(app.token), null);
+    assert.deepEqual(await sessions.listActive(me, "lumen"), []);
+  });
+
+  it("the database refuses an unknown or empty scope list", async () => {
+    const me = { tenantId: TA, userId: `u-${TA}` };
+    await assert.rejects(sessions.mint(me, "lumen", ["read", "admin"]), /mobile_sessions_scopes_known/);
+    await assert.rejects(sessions.mint(me, "lumen", []), /mobile_sessions_scopes_known/);
+  });
 });

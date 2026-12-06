@@ -64,6 +64,7 @@ const json = (res: import("node:http").ServerResponse, code: number, body: unkno
 (globalThis as { SENDS?: string[] }).SENDS ??= [];
 const SENDS = (globalThis as { SENDS?: string[] }).SENDS!;
 const MEM: { id: string; senderDomain: string; kind: string; paused: boolean }[] = [{ id: "6f1c2a3b-0000-4000-8000-000000000001", senderDomain: "novabank.example", kind: "identity_or_verification", paused: false }, { id: "6f1c2a3b-0000-4000-8000-000000000002", senderDomain: "worklink.example", kind: "any", paused: true }];
+const TOKENS: { id: string; scopes: string[]; createdAt: string; expiresAt: string; lastSeenAt: string | null }[] = [];
 let JOB: Record<string, unknown> | null = null;
 let CONSENT = true;
 let OB: string | null = null;
@@ -155,6 +156,10 @@ createServer((req, res) => {
   if (u.pathname === "/api/vnext/ask") { let b = ""; req.on("data", (x) => (b += x)); req.on("end", () => { const j = JSON.parse(b || "{}");
     if (/insurance|refund|budget/i.test(j.question || "")) return json(res, 200, ASKG === "off" ? { intent: "unknown", text: "That is not on any of your cards, and searching Gmail is switched off. Settings has the switch.", cards: [], gmail: { step: "off" } } : { intent: "unknown", text: "", cards: [], gmail: ASKG === "on" ? { step: "search", q: "car insurance renewal", broader: "insurance" } : { step: "consent" } });
     json(res, 200, { intent: "today", text: "Two things need you: the Skyway Air balance, and a Tax Office document.", cards: [{ situationId: "sit-1", title: "Data residency question", line: "Reply to Iker Soto" }] }); }); return; }
+  // XAV-101: Settings › Lumen. Tokens live in this process only; the "token" is an invented string, never a real one.
+  if (u.pathname === "/api/vnext/tokens" && req.method === "GET") return json(res, 200, { tokens: TOKENS, grantable: ["read", "act"], max: 5 });
+  if (u.pathname === "/api/vnext/tokens") { let b = ""; req.on("data", (x) => (b += x)); req.on("end", () => { if (TOKENS.length >= 5) return json(res, 409, { error: "too_many_tokens", max: 5 }); const scopes = (JSON.parse(b || "{}").scopes ?? ["read"]) as string[]; const t = { id: `00000000-0000-4000-8000-00000000000${TOKENS.length + 1}`, scopes, createdAt: now, expiresAt: new Date(Date.parse(now) + 30 * 86_400_000).toISOString(), lastSeenAt: null }; TOKENS.unshift(t); json(res, 200, { token: "xms_DEMO-ONLY-not-a-real-token-" + "0".repeat(13), id: t.id, scopes, expiresAt: t.expiresAt }); }); return; }
+  { const tm = /^\/api\/vnext\/tokens\/([^/]+)\/revoke$/.exec(u.pathname); if (tm) { const i = TOKENS.findIndex((t) => t.id === tm[1]); if (i < 0) return json(res, 404, { error: "not_found" }); TOKENS.splice(i, 1); return json(res, 200, { ok: true }); } }
   if (u.pathname === "/api/vnext/sync") return json(res, 200, { ok: true });
   if (u.pathname === "/api/vnext/people") return json(res, 200, { ready: true, people: withThreads(sys, [{ address: MARTA, replies: 14, usualHours: 5.5 }, { address: IKER, replies: 9, usualHours: 50 }, { address: "ana@bank.example", replies: 2, usualHours: null }]) });
   if (/\/follow-up$/.test(u.pathname)) return json(res, 200, { review: { draftId: "d1" } });

@@ -17,7 +17,9 @@ import path from "node:path";
 import { advanceTo, handleStoredAsync } from "../../../../vnext/src/api/storedSystem.ts";
 import type { SendPort } from "../../../../vnext/src/api/sendPort.ts";
 import { internalErrorBody, logInternalError } from "../http/internalError";
-import { getSessionProvider, resolveUser, type AuthenticatedUser } from "../identity";
+import { getSessionProvider, resolveUser, scopeDenied, type AuthenticatedUser } from "../identity";
+import { holdsScope } from "../identity/tokenScopes";
+import { lumenTokensRoute } from "./lumenTokens";
 import { rejectCrossOrigin } from "../identity/sameOrigin";
 import { adoptOwnWrite, forgetUserSystem, loadUserSystem, rebuildInBackground, withUserLock, type UserSystem } from "./data";
 import { engineSendPort } from "./engineSendPort";
@@ -240,7 +242,8 @@ async function handleVnextApiInner(request: Request, deps: VnextDeps): Promise<R
   }
   try {
     const user = await deps.apiUser(request);
-    if (!user) return json(401, { error: "No session." });
+    // XAV-101: a valid app token whose scopes do not cover this route is told so (403), not "no session".
+    if (!user) return scopeDenied(request) ? json(403, { error: "insufficient_scope" }) : json(401, { error: "No session." });
     if (betaOnboardingOn(deps.env) && !apiLimiter.allow(`${user.tenantId}:${user.userId}`)) return tooMany(); // per-user request ceiling (beta)
     if (!(await hasAccess(user, deps))) return notFoundJson();
     const url = new URL(request.url);
@@ -252,6 +255,13 @@ async function handleVnextApiInner(request: Request, deps: VnextDeps): Promise<R
       });
     }
     // Brief phase 5, pilot owner with XAVIOUR_VNEXT_BRIEF_TIDY=on (tidyWaiting.ts): the one-click list and one tap.
+    // XAV-101 "Connect Lumen": make, list and revoke app tokens. Browser session only (the cookie), so neither an app
+    // token nor the phone's session can mint or revoke one.
+    if (url.pathname === "/api/vnext/tokens" || url.pathname.startsWith("/api/vnext/tokens/")) {
+      if (!(await deps.pageUser(request))) return json(403, { error: "browser_session_required" });
+      const r = await lumenTokensRoute(user, method, url.pathname.slice("/api/vnext/tokens".length), body);
+      return json(r.status, r.body);
+    }
     if (url.pathname === "/api/vnext/tidy/unsubscribe-offers") { if (method !== "GET") return json(405, { error: "method_not_allowed" }); const r = await unsubscribeOffers(user, deps.env); return json(r.status, r.body); }
     if (url.pathname === "/api/vnext/tidy/unsubscribe") {
       if (method !== "POST") return json(405, { error: "method_not_allowed" });
@@ -509,7 +519,8 @@ async function handleVnextApiInner(request: Request, deps: VnextDeps): Promise<R
         // External sends stay off in this phase (XAVIOUR_VNEXT_SENDS_ENABLED): an approval of an offered reply is refused
         // before the engine is named; every other check (version, offered, hash) still answers as it would.
         const port = deps.sendPort(user, loaded);
-        const gated = replySendsEnabled(user, deps.env) ? port : { ...port, durable: port.durable, disabled: "SENDS_DISABLED" };
+        // XAV-101: a caller without the send scope gets the same refusal as "sends off", whatever the decision says.
+        const gated = replySendsEnabled(user, deps.env) && holdsScope(user, "send") ? port : { ...port, durable: port.durable, disabled: "SENDS_DISABLED" };
         // Release 110: `remember` (the owner's explicit "remember this sender") is for the memory rule below only. The
         // engine's correction takes exactly its own fields and refuses any other, so it is taken off before the engine
         // and the journal see the body.

@@ -22,11 +22,14 @@ import { deriveSigningKey, signPayload, verifyPayload } from "../crypto";
 import { ProdSessionProvider } from "./prodSession";
 import { getMobileSessions, looksLikeMobileToken } from "./mobileSessions";
 import { mobileAuthEnabled } from "../google/mobileOAuth";
+import { scopesAllow } from "./tokenScopes";
 
 export interface AuthenticatedUser {
   userId: string;
   tenantId: string;
   sessionId: string;
+  /** XAV-101: present only for a connected app's scoped token. Absent = a full session (browser cookie or iOS). */
+  scopes?: readonly string[];
 }
 
 export interface SessionProvider {
@@ -141,6 +144,12 @@ function getMobileSessionProvider(): MobileSessionProvider {
  * reading headers themselves, so both clients are authorized identically and
  * a new transport can never be added by editing one route in isolation.
  */
+// XAV-101: requests whose token was valid but whose scopes do not cover the route. resolveUser answers null for them
+// (so all 20 callers fail closed without knowing about scopes); the two main entry points ask here to say 403
+// "insufficient_scope" instead of 401.
+const scopeDenials = new WeakSet<Request>();
+export const scopeDenied = (request: Request): boolean => scopeDenials.has(request);
+
 export async function resolveUser(request: Request): Promise<AuthenticatedUser | null> {
   const fromCookie = await getSessionProvider().fromCookieHeader(request.headers.get("cookie"));
   if (fromCookie) return fromCookie;
@@ -152,8 +161,13 @@ export async function resolveUser(request: Request): Promise<AuthenticatedUser |
   if (header?.startsWith(BEARER_PREFIX)) {
     const token = header.slice(BEARER_PREFIX.length).trim();
     if (looksLikeMobileToken(token)) {
-      if (!mobileAuthEnabled()) return null;
-      return (await getMobileSessions()).resolve(token);
+      const user = await (await getMobileSessions()).resolve(token);
+      // Full (unscoped) sessions exist only where native sign-in is switched on. A connected app's scoped token
+      // (XAV-101) is made from a signed-in browser and does not depend on that switch.
+      if (user && !user.scopes && !mobileAuthEnabled()) return null;
+      // A scoped token only reaches the routes its scopes cover (tokenScopes.ts); anything unlisted is refused.
+      if (user?.scopes && !scopesAllow(user.scopes, request.method, new URL(request.url).pathname)) { scopeDenials.add(request); return null; }
+      return user;
     }
   }
   // The signed dev bearer (deterministic dev users) stays dev-only forever;

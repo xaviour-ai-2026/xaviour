@@ -27,6 +27,8 @@ export interface MobileSessionRecord {
   expiresAt: string;
   lastSeenAt: string | null;
   revokedAt: string | null;
+  /** XAV-101: what the token may do. null = a full session (the iOS sign-in); a list = a connected app's token. */
+  scopes: string[] | null;
 }
 
 export interface MobileSessionStore {
@@ -36,6 +38,10 @@ export interface MobileSessionStore {
   /** Tenant-scoped revocation; idempotent. */
   revoke(tenantId: string, id: string): Promise<void>;
   touch(tenantId: string, id: string): Promise<void>;
+  /** XAV-101: one user's tokens for one client, newest first (tenant-scoped). */
+  listForUser(tenantId: string, userId: string, client: string): Promise<MobileSessionRecord[]>;
+  /** XAV-101: revoke only if the row belongs to this user. True when a live row was revoked. */
+  revokeOwned(tenantId: string, userId: string, id: string): Promise<boolean>;
 }
 
 export const hashToken = (token: string) => createHash("sha256").update(token, "utf8").digest("hex");
@@ -68,6 +74,18 @@ export class MemoryMobileSessionStore implements MobileSessionStore {
     if (r && r.tenantId === tenantId) r.lastSeenAt = new Date().toISOString();
   }
 
+  async listForUser(tenantId: string, userId: string, client: string): Promise<MobileSessionRecord[]> {
+    return [...this.rows.values()].filter((r) => r.tenantId === tenantId && r.userId === userId && r.client === client)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((r) => ({ ...r }));
+  }
+
+  async revokeOwned(tenantId: string, userId: string, id: string): Promise<boolean> {
+    const r = this.rows.get(id);
+    if (!r || r.tenantId !== tenantId || r.userId !== userId || r.revokedAt) return false;
+    r.revokedAt = new Date().toISOString();
+    return true;
+  }
+
   /** Test helper: what is at rest (never a token, only its hash). */
   rawRows(): MobileSessionRecord[] {
     return [...this.rows.values()];
@@ -90,7 +108,8 @@ export class MobileSessions {
     this.now = now;
   }
 
-  async mint(user: Pick<AuthenticatedUser, "tenantId" | "userId">, client = "ios"): Promise<MintedMobileSession> {
+  /** `scopes` null = a full session (iOS sign-in). A list = a connected app's token, limited by tokenScopes.ts. */
+  async mint(user: Pick<AuthenticatedUser, "tenantId" | "userId">, client = "ios", scopes: string[] | null = null): Promise<MintedMobileSession> {
     const token = MOBILE_TOKEN_PREFIX + randomBytes(32).toString("base64url");
     const expiresAt = new Date(this.now() + MOBILE_SESSION_TTL_MS).toISOString();
     const row = await this.store.insert({
@@ -101,6 +120,7 @@ export class MobileSessions {
       expiresAt,
       lastSeenAt: null,
       revokedAt: null,
+      scopes,
     });
     return { token, sessionId: row.id, expiresAt };
   }
@@ -112,7 +132,19 @@ export class MobileSessions {
     if (!row || row.revokedAt) return null;
     if (new Date(row.expiresAt).getTime() <= this.now()) return null;
     await this.store.touch(row.tenantId, row.id).catch(() => {});
-    return { sessionId: row.id, userId: row.userId, tenantId: row.tenantId };
+    // A scoped token's user carries its scopes; resolveUser (index.ts) refuses routes they do not cover.
+    return { sessionId: row.id, userId: row.userId, tenantId: row.tenantId, ...(row.scopes ? { scopes: row.scopes } : {}) };
+  }
+
+  /** XAV-101: a user's live (not revoked, not expired) tokens for one client. Never returns a token or its hash. */
+  async listActive(user: Pick<AuthenticatedUser, "tenantId" | "userId">, client: string): Promise<Omit<MobileSessionRecord, "tokenHash">[]> {
+    const rows = await this.store.listForUser(user.tenantId, user.userId, client);
+    return rows.filter((r) => !r.revokedAt && new Date(r.expiresAt).getTime() > this.now()).map(({ tokenHash: _h, ...rest }) => rest);
+  }
+
+  /** XAV-101: revoke one of the user's own tokens by id (Settings). False when it is not theirs or already dead. */
+  revokeById(user: Pick<AuthenticatedUser, "tenantId" | "userId">, id: string): Promise<boolean> {
+    return this.store.revokeOwned(user.tenantId, user.userId, id);
   }
 
   /** Sign-out: the row is dead from this moment, whatever the device keeps. */

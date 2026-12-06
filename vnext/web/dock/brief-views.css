@@ -95,3 +95,6 @@
 /* On a phone the sheet uses nearly the whole screen, so an answer and its emails are not read through a slot. */
 @media (max-width: 560px) { .askbox { padding: 3vh 10px 0; } .askcard { max-height: 92vh; max-height: 92dvh; border-radius: 26px; } .askbody { padding: 18px 20px 6px; } .g-mail .g-when { display: none; } }
 .mcard.g-set { margin-top: 12px; }
+/* XAV-101 Settings › Lumen: the token shown once (selectable, wraps instead of overflowing). */
+.lumen-new { margin: 6px 0 14px; padding-bottom: 14px; }
+.lumen-token { display: block; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--fill); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; user-select: all; }

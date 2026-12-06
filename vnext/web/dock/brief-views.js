@@ -411,11 +411,14 @@ window.BriefViews = (X) => {
     X.whisper(paused ? 'Paused. That mail shows in your Brief again.' : 'On again. That mail stays out of your Brief.');
     X.render(true); X.load();
   }
-  const PARTS = { memory: memoryPart, look: lookPart, accounts: accountsPart };
+  // XAV-101: Lumen (connected-app tokens) is its own module, brief-lumen.js; the part is absent if it did not load.
+  // It is looked up when Settings is drawn, not here: brief.js builds that module after this one.
+  const BASE = { memory: memoryPart, look: lookPart, accounts: accountsPart };
   function settings() {
+    const PARTS = X.lumen?.part ? { ...BASE, lumen: () => X.lumen.part() } : BASE;
     const part = PARTS[M.part] ? M.part : 'memory';
     return `<section class="wide rise"><div class="setgrid"><nav class="setnav" aria-label="Settings"><a href="#" class="inline" data-act="go" data-v="brief">‹ Back to your brief</a>
-      ${[['memory', 'Memory'], ['accounts', 'Accounts'], ['look', 'Appearance']].map((x) => `<button class="${x[0] === part ? 'on' : ''}" data-act="setpart" data-t="${x[0]}">${x[1]}</button>`).join('')}
+      ${[['memory', 'Memory'], ['accounts', 'Accounts'], ...(PARTS.lumen ? [['lumen', 'Lumen']] : []), ['look', 'Appearance']].map((x) => `<button class="${x[0] === part ? 'on' : ''}" data-act="setpart" data-t="${x[0]}">${x[1]}</button>`).join('')}
       <button data-act="go" data-v="tidy">Tidy your inbox</button></nav>
       <div class="setbody">${PARTS[part]()}</div></div></section>`;
   }
@@ -463,7 +466,7 @@ window.BriefViews = (X) => {
       ptone: (d) => replyTone(d.t), psend: () => saveThreadReply(true), psave: () => saveThreadReply(false),
       hopen: (d) => { H.open = H.open === d.g ? null : d.g; X.render(); }, hundo: (d) => handledUndo(d.id),
       hist: (d) => X.go('hist', d.id), reopen: () => reopen(S.at),
-      setpart: (d) => { M.part = d.t; X.render(); }, settheme: (d) => { X.setTheme(d.t); X.render(); }, forget: (d) => forget(d.id), followtoggle: followToggle, pauserule: (d) => pauseRule(d.id, d.p === '1'), checknow: checkNow, signout: signOut, disconnect: disconnectGoogle,
+      setpart: (d) => { M.part = d.t; X.render(); if (d.t === 'lumen') X.lumen?.load?.(); }, settheme: (d) => { X.setTheme(d.t); X.render(); }, forget: (d) => forget(d.id), followtoggle: followToggle, pauserule: (d) => pauseRule(d.id, d.p === '1'), checknow: checkNow, signout: signOut, disconnect: disconnectGoogle,
     },
     enter: {
       waiting: () => loadPeople(false), people: () => loadPeople(true), person: (address) => { PT = null; loadPeople(false); loadThreads(address); },

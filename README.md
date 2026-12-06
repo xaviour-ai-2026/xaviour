@@ -139,7 +139,7 @@ flowchart LR
 | Outlook | Planned, help wanted |
 | Microsoft Teams | Planned, help wanted |
 | Slack | Planned, help wanted |
-| Lumen browser integration (scoped access tokens) | In design |
+| Lumen browser integration (scoped access tokens, read and act) | **Live**: see [docs/LUMEN_INTEGRATION.md](docs/LUMEN_INTEGRATION.md) |
 | Local open-weights models | Not supported yet |
 
 "Planned" means not built yet. If you want one of these sooner, the next section is for you.

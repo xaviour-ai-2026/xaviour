@@ -83,7 +83,7 @@ export async function handleV4Asset(request: Request, file: string, deps: VnextD
 export const DOCK_ASSETS: Record<string, string> = {
   "dock.css": "text/css; charset=utf-8", "dock-calm.css": "text/css; charset=utf-8",
   "brief.css": "text/css; charset=utf-8", "brief-focus.css": "text/css; charset=utf-8", "brief-views.css": "text/css; charset=utf-8",
-  ...Object.fromEntries(["brief.js", "brief-island.js", "brief-day.js", "brief-reader.js", "brief-focus.js", "brief-views.js", "brief-tidy.js", "brief-tune.js", "brief-ask.js", "brief-orb.js", "dock-logic.js", "dock-brief.js", "dock-calm.js", "dock.js", "dock-focus.js", "dock-compose.js", "dock-tidy.js", "dock-account.js"].map((f) => [f, "text/javascript; charset=utf-8"])),
+  ...Object.fromEntries(["brief.js", "brief-island.js", "brief-day.js", "brief-reader.js", "brief-focus.js", "brief-views.js", "brief-tidy.js", "brief-tune.js", "brief-ask.js", "brief-lumen.js", "brief-orb.js", "dock-logic.js", "dock-brief.js", "dock-calm.js", "dock.js", "dock-focus.js", "dock-compose.js", "dock-tidy.js", "dock-account.js"].map((f) => [f, "text/javascript; charset=utf-8"])),
 };
 export function dockPageHtml(html: string): string {
   let out = html.replace('<html lang="en">', '<html lang="en" data-session="/api/vnext/session">');
