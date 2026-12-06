@@ -1,0 +1,23 @@
+{
+  "name": "xaviour-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Xaviour connected-product platform (CDK TypeScript): security groups on the REUSED VPC -> KMS/secrets -> RDS PostgreSQL 17 -> container repository and ECS cluster. Single shared AWS account, eu-west-1 only. No NAT, no interface endpoints, no ECS service until an image exists (Phase 5).",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test dist/test/*.test.js",
+    "synth": "cdk synth",
+    "ls": "cdk ls",
+    "diff": "cdk diff"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1149.0",
+    "typescript": "5.9.3",
+    "@types/node": "22.20.1"
+  }
+}

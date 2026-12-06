@@ -1,0 +1,19 @@
+# Copy-only image: everything is excluded EXCEPT the prebuilt standalone
+# bundle, static assets, public files, and the RDS CA bundle.
+*
+!apps/web/.next/standalone
+!apps/web/.next/standalone/**
+!apps/web/.next/static
+!apps/web/.next/static/**
+!apps/web/public
+!apps/web/public/**
+!apps/web/docker/rds-eu-west-1-bundle.pem
+!apps/web/db/migrations
+!apps/web/db/migrations/**
+!apps/web/scripts/db-migrate-prod.mjs
+!apps/web/scripts/db-verify-tidy.mjs
+!apps/web/scripts/db-fix-tidy-undo-2026-09-05.mjs
+!apps/web/scripts/migrate-invited-emails.mjs
+!apps/web/scripts/feedback-list.mjs
+!apps/web/docker/sdk-runtime/node_modules
+!apps/web/docker/sdk-runtime/node_modules/**

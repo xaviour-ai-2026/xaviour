@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  Xaviour "Brief" page (Phase 6, XAV-60): the approved v12 design on the live engine, for the pilot owner only
+  (XAVIOUR_VNEXT_RECONCILE_USER with XAVIOUR_VNEXT_BRIEF_PAGE=on; everyone else keeps the Calm Dock, and
+  /dock?classic=1 keeps it one click away). brief.js draws everything inside #view from the existing API, with
+  brief-focus.js (one card, compose) and brief-views.js (Waiting, People, Handled, Settings, Tidy).
+  Sending stays off: a prepared reply can be read, never sent, from this page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xaviour · Brief</title>
+<link rel="stylesheet" href="brief.css">
+<link rel="stylesheet" href="brief-focus.css">
+<link rel="stylesheet" href="brief-views.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="#" class="brand" data-act="go" data-v="brief"><canvas class="orbc" id="orbTop" aria-hidden="true"></canvas>Xaviour</a>
+  <!-- The island: what is close at hand. Empty days show nothing. -->
+  <div class="island" id="island" hidden></div>
+  <!-- Your initial opens settings (Memory, Accounts, Appearance). -->
+  <div class="topright"><button class="toplink" data-act="go" data-v="tidy" title="Tidy your inbox">Tidy</button><small id="status"></small><button class="me" id="me" data-act="go" data-v="settings" aria-label="Settings and memory" title="Settings and memory">Me</button></div>
+</header>
+
+<!-- The day drawer: closed on load. The faint bar on the left edge, or the meetings sentence, opens it. -->
+<button class="daytab" data-act="day" aria-label="Show your day" title="Your day"><i></i></button>
+<aside class="day" id="day" aria-label="Your day" aria-hidden="true"></aside>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="dock" aria-label="Places">
+  <button data-act="go" data-v="brief">Brief</button>
+  <button data-act="go" data-v="waiting">Waiting<i class="dot" id="wdot" hidden></i></button>
+  <button data-act="go" data-v="people">People</button>
+  <button data-act="go" data-v="handled">Handled</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button class="plus" data-act="compose" aria-label="New message" title="New message (N)">＋</button>
+  <button class="askbtn" data-act="ask" aria-label="Ask Xaviour" title="Ask Xaviour (⌘K)"><canvas class="orbc" id="orbDock" aria-hidden="true"></canvas></button>
+</nav>
+
+<!-- Ask and New message share one sheet over the page, never on top of what you are reading (POST /api/vnext/ask;
+     write mode hands the words to Compose, which shows the draft before anything is saved). -->
+<div class="askbox" id="ask" hidden>
+  <section class="askcard" role="dialog" aria-modal="true" aria-label="Xaviour">
+    <header><canvas class="orbc" id="orbAsk" aria-hidden="true"></canvas><div><b>Xaviour</b><small id="askAbout"></small></div><button class="soft" data-act="closeask" aria-label="Close">✕</button></header>
+    <div class="askbody" id="askBody"></div>
+    <div class="asksug" id="askSug"></div>
+    <form data-form="ask"><input id="askInput" aria-label="Ask Xaviour" autocomplete="off" maxlength="500" placeholder="Ask anything about your mail"><button class="send" aria-label="Send">↑</button></form>
+  </section>
+</div>
+
+<div class="whisper" id="whisper" role="status"><span id="whisperText"></span><button class="undo" id="whisperUndo" hidden>Undo</button></div>
+
+<script src="/v4/assets/v4-api.js"></script>
+<script src="brief-orb.js"></script>
+<script src="brief-island.js"></script>
+<script src="brief-day.js"></script>
+<script src="brief-reader.js"></script>
+<script src="brief-focus.js"></script>
+<script src="brief-views.js"></script>
+<script src="brief-tidy.js"></script>
+<script src="brief-tune.js"></script>
+<script src="brief-ask.js"></script>
+<script src="brief.js"></script>
+</body>
+</html>

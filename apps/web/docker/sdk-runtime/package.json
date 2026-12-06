@@ -1,0 +1,10 @@
+{
+  "name": "xaviour-sdk-runtime",
+  "private": true,
+  "description": "Flat, exactly pinned AWS SDK clients copied into the image at /opt/aws-sdk (NODE_PATH). Not a workspace package.",
+  "dependencies": {
+    "@aws-sdk/client-kms": "3.1113.0",
+    "@aws-sdk/client-secrets-manager": "3.1113.0",
+    "@aws-sdk/client-ssm": "3.1113.0"
+  }
+}

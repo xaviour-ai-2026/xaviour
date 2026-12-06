@@ -1,0 +1,315 @@
+/* vNext projection binding: the few elements the approved canvas did not have (correction answers, verified state,
+   Handled groups, a source that cannot be checked). Built only from canvas.css tokens and spacing; nothing is restyled. */
+.watching.warn i{background:#c08a5a}
+.watching b{font-weight:550;color:var(--ink)}
+.answers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.answers .chip{font-size:10px;padding:6px 13px;cursor:pointer}
+.answers .chip:hover{background:var(--soft)}
+.fix{margin-top:12px;font-size:10px;color:var(--muted)}
+.fix summary{cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center}
+.fix summary::-webkit-details-marker{display:none}
+.fix[open] summary{color:var(--ink)}
+.fix .answers{margin-top:8px}
+.detail-block{background:var(--soft);border-radius:15px;padding:16px 18px;margin:16px 0}
+.detail-block .field-label{display:block;margin-bottom:8px}
+.detail-line{font-size:11px;line-height:1.55;color:var(--ink);display:flex;gap:8px;align-items:baseline;padding:3px 0}
+.detail-line small{color:var(--muted);font-size:10px}
+.detail-line .pill{margin-left:auto}
+.pill.warn{background:color-mix(in srgb,#c08a5a 18%,var(--paper));color:#9a6a3e}
+.tidy-rows{margin:2px 0 8px 46px;border-left:1px solid var(--line);padding-left:10px}
+.tidy-rows .mail-row{padding-top:6px;padding-bottom:6px}
+.presence-agent.cannot>.agent-mark{opacity:.3;outline:1px dashed var(--muted);outline-offset:2px}
+.live-item .live-until{font-size:9px;color:var(--muted);white-space:nowrap;margin-right:8px}
+.know-list .mail-row .mail-text p{white-space:normal}
+.orbit-acts{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.orbit-acts button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 14px;border-radius:12px;background:var(--soft);font-size:11px}
+.orbit-acts button small{color:var(--muted);font-size:9px}
+.orbit-acts button:hover{filter:brightness(.97)}
+[data-theme=dark] .pill.warn{color:#d3b985}
+/* Phone width: the prototype puts the decision first by ordering widgets; the same order for the bound placements. */
+@media(max-width:600px){.grid .column [data-widget=Now],.grid .column [data-widget=Decide]{order:1}.grid .column [data-widget=decide]{order:2}.grid .column [data-widget=know]{order:3}.grid .column [data-widget=waiting]{order:4}.grid .column [data-widget=calendar]{order:5}.grid .column [data-widget=people]{order:6}.grid .column [data-widget=quiet]{order:7}}
+/* Personalisation: Arrange (prototype .edit-layout / .widget-tools / .arrange-bar), compact widgets, Quiet View
+   (prototype .calm-view), and grids that fold when a side or a column has nothing in it. */
+.edit-layout .widget.fixed{outline:none;cursor:default}
+.edit-layout .compact-widget{min-height:0}
+.fixed-tag{position:absolute;z-index:3;right:12px;top:10px;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft);border-radius:8px;padding:4px 9px}
+.widget.compact-widget{height:auto;box-shadow:none;border:1px solid var(--line);background:var(--paper)}
+.compact-row{display:flex;align-items:center;gap:8px;width:100%;padding:14px 19px;font-size:11px;text-align:left;color:var(--ink);min-width:0}
+.compact-row b{font-weight:550;white-space:nowrap}
+.compact-row span{color:var(--muted);min-width:0;line-height:1.45}
+.compact-row span:not(.arrow)::before{content:"· ";color:var(--muted)}
+.compact-row .arrow{margin-left:auto;flex-shrink:0}
+/* While arranging, tools and tags sit above the content instead of covering titles in narrow columns. */
+.grid.cols-cr{grid-template-columns:minmax(0,1fr) 280px}
+.grid.cols-lc{grid-template-columns:280px minmax(0,1fr)}
+.grid.cols-c{grid-template-columns:minmax(0,1fr);max-width:620px;margin:auto}
+.section-grid.cols-1{grid-template-columns:minmax(0,1fr);max-width:760px}
+.section-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.section-grid .widget{height:auto}
+.tidy-grid .tidy-everything{grid-column:1/-1}
+.empty-line{margin:16px 4px 0;font-size:10px;color:var(--muted)}
+.tidy-outcome{font-size:22px;letter-spacing:-.6px;margin-bottom:12px}
+.reassure p{display:flex;gap:9px;align-items:baseline;font-size:11px;color:#6b6655;line-height:1.5;padding:3px 0}
+.reassure svg{width:12px;height:12px;flex-shrink:0;transform:translateY(2px);color:var(--green)}
+.reassure b{font-weight:550;color:#555344}
+[data-theme=dark] .reassure p{color:#a5a896}
+[data-theme=dark] .reassure b{color:#dedfd2}
+@media(min-width:1500px){.grid.cols-cr{grid-template-columns:minmax(0,1fr) 300px}.grid.cols-lc{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:1100px){.grid.cols-cr{grid-template-columns:minmax(0,1fr) 225px}.grid.cols-lc{grid-template-columns:225px minmax(0,1fr)}}
+@media(max-width:900px){.grid.cols-cr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.grid.cols-lc{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.grid.cols-cr .column:last-child,.grid.cols-lc .column:last-child{display:grid}}
+@media(max-width:600px){.grid.cols-cr,.grid.cols-lc,.grid.cols-c{grid-template-columns:1fr}.grid.cols-cr .column:last-child,.grid.cols-lc .column:last-child{display:contents}.section-grid.cols-1,.section-grid.cols-2{grid-template-columns:1fr;max-width:none}.fixed-tag{position:static;display:inline-block;margin:10px 0 0 18px}}
+@media(max-width:600px){.story-actions{flex-wrap:wrap;row-gap:10px}.story-actions .primary{white-space:nowrap;margin-left:auto}}
+/* Quiet View: the one line it keeps outside a grid column (the prototype hides a last column's quiet widget at ≤900px),
+   and the attention line under the Now deck (what else needs a judgment, what is worth knowing). */
+.calm-line{max-width:620px;margin:0 auto}
+.calm-line .quiet-widget{display:flex}
+.attention-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:2px 14px;font-size:10px;color:var(--muted)}
+.attention-line button{font-size:10px;color:var(--muted)}
+.attention-line button:hover{color:var(--ink)}
+/* ───────── Orbit (Phase 3K.2): the V5 capsule (orb + pencil), its anchored popover, and the focused layer. Tokens only;
+   motion restrained; reduced-motion safe (the orb is then one still frame). ───────── */
+#orbit{position:fixed;right:84px;bottom:24px;z-index:55} /* clear of the presence rail on the right edge */
+.orbit-host{position:relative;display:flex;flex-direction:column;align-items:flex-end;transition:opacity .32s,transform .32s cubic-bezier(.2,.8,.2,1)}
+.orbit-host.yield{opacity:0;transform:translateY(12px);pointer-events:none}
+.orbit-pill{display:flex;align-items:center;gap:0;padding:3px;border-radius:999px;border:1px solid color-mix(in srgb,#fff 90%,transparent);background:color-mix(in srgb,var(--paper) 72%,transparent);box-shadow:0 6px 18px #14141e1a,0 24px 60px #14141e24;backdrop-filter:blur(22px) saturate(1.5);transition:box-shadow .25s cubic-bezier(.2,.8,.2,1)}
+.orbit-pill:hover{box-shadow:0 8px 22px #14141e21,0 30px 70px #14141e2e}
+[data-theme=dark] .orbit-pill{border-color:#ffffff1f;box-shadow:0 6px 18px #0006,0 24px 60px #0008}
+.orbit-btn{position:relative;width:48px;height:48px;border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.orbit-btn:hover{transform:scale(1.06)}.orbit-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:50%}
+.orbit-canvas{display:block;width:48px;height:48px;grid-area:1/1}
+/* No 2D canvas (blocked or ancient): the still orb from the canvas tokens stands in. */
+.orbit-fallback{grid-area:1/1;width:28px;height:28px;border-radius:50%;background:radial-gradient(ellipse at 36% 30%,#e6fbff,#98cfe2 12%,#657da3 28%,#192b47 51%,#0e1626 78%);box-shadow:inset 0 0 2px #fff8,0 2px 6px #24334a22}
+.orbit-btn.drawn .orbit-fallback{display:none}
+.orbit-host.live .orbit-canvas{filter:drop-shadow(0 0 10px #7c8cff55)}
+.orbit-host.open .orbit-canvas{filter:drop-shadow(0 0 14px #7c8cff88)}
+.orbit-pen{position:relative;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;padding:0;cursor:pointer;color:#fff;background:linear-gradient(150deg,#2A2E44,#14162A);box-shadow:inset 0 1px 1px #ffffff38,0 6px 16px #14162a4d;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s cubic-bezier(.2,.8,.2,1)}
+.orbit-pen:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px #ffffff38,0 10px 22px #14162a61;filter:none}
+.orbit-pen:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.orbit-pen svg{width:15px;height:15px;stroke-width:1.8}
+.orbit-core.small{display:block;width:18px;height:18px;border-radius:50%;background:radial-gradient(ellipse at 36% 30%,#e6fbff,#98cfe2 12%,#657da3 28%,#192b47 51%,#0e1626 78%);box-shadow:inset 0 0 1px #fff8,0 0 10px #a9c5e566}
+@keyframes orbit-breathe{50%{box-shadow:inset 0 0 1px #fff8,0 0 14px 2px #a9c5e5aa}}
+/* The popover: compact, anchored above the capsule, labels only. */
+.orbit-menu{position:absolute;right:0;bottom:calc(100% + 10px);width:272px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(14px);border:1px solid #ffffff80;border-radius:16px;padding:6px;box-shadow:0 18px 50px -18px #1c323544,var(--shadow);animation:arrive .16s;display:flex;flex-direction:column;gap:1px}
+[data-theme=dark] .orbit-menu{border-color:#ffffff1a}
+.orbit-menu[hidden]{display:none}
+.orbit-rule{height:1px;background:var(--line);margin:4px 8px}
+.orbit-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;border-radius:11px;padding:9px 11px;cursor:pointer;color:var(--ink);font:inherit;font-size:13px;font-weight:550;transition:background .12s}
+.orbit-item:hover,.orbit-item:focus-visible{background:var(--soft);outline:none}.orbit-item:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
+.orbit-item svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;color:#657da3}.orbit-item span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orbit-item kbd{font:11px ui-monospace,Menlo,monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+#orbit-layer .olayer{position:fixed;inset:0;z-index:70;background:#1c2a3828;backdrop-filter:blur(10px);display:grid;place-items:center;padding:24px;animation:arrive .2s}
+.osheet{width:760px;max-width:100%;max-height:88vh;display:flex;flex-direction:column;background:var(--paper);border:1px solid #ffffff70;border-radius:26px;box-shadow:0 40px 120px -30px #1a2a3866;overflow:hidden}
+.osheet-head{display:flex;align-items:center;gap:12px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}.osheet-head h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}.osheet-ctx{margin-left:auto;font-size:12px;color:var(--muted);max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.osheet-close{border:0;background:var(--soft);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--ink)}
+.oconv{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:18px}.ointro{color:var(--muted);margin:0;font-size:13.5px;line-height:1.6}
+.oturn{display:flex;flex-direction:column;gap:8px}.oq{margin:0;align-self:flex-end;max-width:80%;background:var(--soft);border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:13.5px}
+.oa{max-width:92%;background:var(--paper);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.oa.thinking{display:flex;align-items:center;gap:10px;color:var(--muted)}.oa.thinking .orbit-core.small{animation:orbit-breathe 1.6s ease-in-out infinite}
+.ocards{display:flex;flex-direction:column;gap:6px;margin-top:10px}.ocard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 11px;cursor:pointer;font:inherit;color:var(--ink)}.ocard:hover{border-color:var(--blue)}.ocard b{font-weight:600;font-size:13px}.ocard small{color:var(--muted);font-size:11.5px}
+.olimit{color:var(--muted);font-size:12px;margin:8px 0 0}
+.oask{border-top:1px solid var(--line);padding:12px 22px 18px;display:flex;flex-direction:column;gap:10px}.osuggs,.otones{display:flex;flex-wrap:wrap;gap:6px}
+.osugg{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;color:var(--ink);font:inherit}.osugg:hover,.osugg.on{background:var(--soft);border-color:var(--blue)}
+.oline{display:flex;gap:8px}.oline input{flex:1;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;font-size:14px;background:var(--paper);color:var(--ink)}.oline input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.obtn{border:0;background:var(--ink);color:var(--inverse);border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}.obtn.ghost{background:var(--soft);color:var(--ink)}.obtn[disabled]{opacity:.5;cursor:default}
+.ocompose{padding:22px;display:flex;flex-direction:column;gap:14px;overflow:auto}.ofield{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}.ofield input,.ofield textarea{border:1px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit;font-size:14px;color:var(--ink);background:var(--paper);resize:vertical}.ofield input:focus,.ofield textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.oactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){#orbit{right:52px;bottom:14px}.orbit-menu{width:min(272px,calc(100vw - 80px))}.osheet{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.oa.thinking .orbit-core.small{animation:none!important}.orbit-btn,.orbit-pen,.orbit-write,.orbit-host,.orbit-pill,.tidy-bar i{transition:none!important}.orbit-menu,.live-layer,.live-items{animation:none}.live-dot.now{animation:none}}
+.ohero{padding:18px 4px 6px}.okicker{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ohero h3{margin:0 0 12px;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+/* Narrow layouts are one column: keep the page's end clear of the orb so the active card's actions are never under it. */
+@media(max-width:1100px){.workspace{padding-bottom:120px}}
+/* ───────── Live Now: a temporary layer between the section switcher and the canvas. Nothing renders when nothing is live.
+   Collapsed: one pill with the count and an urgency dot (amber, pulsing inside the hour); open: the items (prototype .live-item). ───────── */
+#live{display:flex;justify-content:center;padding:0 85px 0 0;margin:-6px 0 14px}
+#live:empty{display:none}
+.live-layer{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:760px;width:100%;animation:arrive .3s both}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:color-mix(in srgb,var(--paper) 86%,transparent);border:1px solid color-mix(in srgb,#c9a96a 36%,var(--line));box-shadow:0 6px 24px -14px #8a6a2a66;font-size:10px;letter-spacing:.9px;text-transform:uppercase;color:#a0875a;backdrop-filter:blur(12px)}
+.live-pill b{font-weight:650;color:var(--ink);letter-spacing:0;font-size:11px}
+.live-pill svg{width:13px;height:13px;color:var(--muted)}
+.live-pill:hover{background:var(--paper);filter:none}
+.live-pill .live-dot{position:static;width:7px;height:7px;border:0;background:#c9a15a;box-shadow:0 0 0 3px #c9a15a26}
+.live-pill .live-dot.now{animation:live-ping 1.6s ease-in-out infinite}
+.live-items{width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:18px;background:color-mix(in srgb,var(--paper) 86%,transparent);border:1px solid color-mix(in srgb,#c9a96a 30%,var(--line));box-shadow:0 10px 30px -18px #8a6a2a66;backdrop-filter:blur(12px);animation:arrive .2s both}
+.live-items .live-item{border-left:0;padding:6px 6px 6px 8px}
+.live-dot{display:inline-block;border-radius:50%}
+@keyframes live-ping{50%{box-shadow:0 0 0 6px #c9a15a2e}}
+[data-theme=dark] .live-pill,[data-theme=dark] .live-items .live-item>svg{color:#d3b985}
+@media(max-width:1100px){#live{padding-right:70px}}
+@media(max-width:600px){#live{padding:0 47px 0 16px;margin-top:0}.live-pill span{display:none}}
+/* ───────── Visual clarity: cards lift off the background without restyling them (a hairline and a touch more shadow). ───────── */
+.widget{border-color:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 1px 2px #1c32350a,0 18px 50px -28px #1c323530}
+[data-theme=dark] .widget{border-color:#ffffff12;box-shadow:0 1px 2px #0004,0 18px 40px -20px #0008}
+/* ───────── Tidy, by you (Handled): progress and messages, from canvas tokens. ───────── */
+.tidy-bar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin:4px 0 2px}
+.tidy-bar i{display:block;height:100%;border-radius:6px;background:var(--green);transition:width .4s}
+.tidy-err{color:#9a6a3e;padding:8px 0 0}
+[data-theme=dark] .tidy-err{color:#d3b985}
+.tidy-widget .chip{cursor:default}
+.primary.secondary{background:var(--soft);color:var(--ink)}
+/* ───────── Palette, as a system (Phase 3K.4): the prototype tokens re-tuned for readability, not re-coloured. Primary text
+   darker, secondary text clearly legible, metadata quiet but readable, the ground a shade deeper so cards separate. ───────── */
+:root{--bg:#edece7;--ink:#161a1b;--muted:#5d6567;--faint:#858d8f;--line:#e2e3df;--paper:#ffffff;--soft:#f4f4f1}
+[data-theme=dark]{--bg:#141819;--ink:#f1f3f2;--muted:#b3bcbe;--faint:#8b9598;--line:#36413f;--paper:#232a2c;--soft:#2a3234}
+.mail-text p,.src,.live-text small,.detail-line small,.story-footer,.held-note,.deck-position,.notice-line,.fix,.attention-line{color:var(--faint)}
+.story-summary,.panel-sub,.note-meta,.peek-copy,.ointro{color:var(--muted)}
+.note-widget{background:#ebe8df;border-color:#ddd9cc}
+.note-head{color:#6f6a5a}.note-meta{color:#6a6656}
+[data-theme=dark] .note-widget{background:#2a302d;border-color:#3d4642}
+[data-theme=dark] .note-head,[data-theme=dark] .note-meta{color:#b8baa9}
+.widget{box-shadow:0 1px 2px #1c32350d,0 20px 50px -30px #1c323538}
+.fixed-tag{color:var(--muted);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+/* ───────── One Xaviour: every mark of Xaviour is the Orbit (dark body, three blooms, one highlight). The bottom-right orb
+   is the live one; these are its still copies, so the brand, card markers and Ask header are visibly the same object. ───────── */
+.orb,.orbit-core.small,.orbit-fallback{background:radial-gradient(circle at 30% 26%,#ffffff6e 0,#ffffff00 32%),radial-gradient(circle at 68% 70%,#64E8FFcc 0,#64E8FF00 36%),radial-gradient(circle at 30% 68%,#9B6BFFcc 0,#9B6BFF00 38%),radial-gradient(circle at 62% 30%,#5B7CFFd9 0,#5B7CFF00 40%),radial-gradient(circle at 35% 40%,#3A3F66,#171A2E 55%,#0B0C18 100%);box-shadow:inset 0 0 1px #ffffff55,0 0 0 1px #ffffff0a,0 0 10px #7c8cff33}
+.brand .orb{width:28px;height:28px}.note-head .orb{width:12px;height:12px;box-shadow:inset 0 0 1px #ffffff55}
+.story-footer .orb,.quiet-widget .orb{box-shadow:inset 0 0 1px #ffffff55}
+/* ───────── The capability rail: Post, Relay, Chrono, Scribe and Circle are what Xaviour does, not who it is. A caption
+   names them, each keeps its own pastel mark (never the Orbit), and the only other control is Handled. ───────── */
+.rail-caption{display:block;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:center;padding:4px 0 6px;white-space:nowrap;overflow:hidden}
+.presence-rail:not(:hover) .rail-caption{opacity:0;height:0;padding:0}
+.rail-open .rail-caption{opacity:1;height:auto;padding:4px 0 6px}
+.rail-label small{display:block;font-size:8px;color:var(--faint);font-weight:400}
+.rail-receipts{color:var(--muted)}
+/* ───────── Orbit at rest is the orb alone. Hover, focus or an open popover reveals the pencil beside it. ───────── */
+.orbit-pen{max-width:0;opacity:0;margin-right:0;overflow:hidden;transition:max-width .28s cubic-bezier(.2,.8,.2,1),opacity .2s,margin .28s cubic-bezier(.2,.8,.2,1),transform .22s}
+.orbit-pill:hover .orbit-pen,.orbit-pill:focus-within .orbit-pen,.orbit-host.open .orbit-pen{max-width:36px;opacity:1;margin:0 5px 0 2px}
+.orbit-pen:hover{transform:none;box-shadow:inset 0 1px 1px #ffffff38,0 8px 18px #14162a55}
+.orbit-pill{box-shadow:0 4px 14px #14141e14,0 14px 36px #14141e1a}
+.orbit-pill:hover{box-shadow:0 6px 18px #14141e1c,0 20px 50px #14141e24}
+#orbit{right:76px;bottom:22px}
+@media(max-width:600px){#orbit{right:48px;bottom:14px}}
+
+/* ═════════ Canvas design system (Phase 3K.5). One spacing scale, one card language, three card tiers. ═════════
+   Tokens: radius / padding / gaps; text roles: --ink (titles, decisions, actions), --muted (explanations), --faint (meta). */
+:root{--r:20px;--pad:20px;--pad-x:22px;--gap:20px;--card-border:color-mix(in srgb,var(--ink) 7%,transparent);--card-shadow:0 1px 2px #1c32350a,0 14px 40px -24px #1c323533;--warm:#f0ece2;--warm-border:#e3dccb;--warm-ink:#4f4a3c;--warm-muted:#75705f}
+[data-theme=dark]{--card-border:#ffffff14;--card-shadow:0 1px 2px #0005,0 16px 40px -22px #0009;--warm:#2d2f28;--warm-border:#3f4237;--warm-ink:#e6e3d5;--warm-muted:#b2b09f}
+/* The grid: two supporting columns of one width, one gap everywhere, cards on the same baseline. */
+.grid{grid-template-columns:272px minmax(0,1fr) 272px;gap:var(--gap)}
+.column{gap:var(--gap)}
+.grid.cols-cr{grid-template-columns:minmax(0,1fr) 272px}.grid.cols-lc{grid-template-columns:272px minmax(0,1fr)}
+@media(min-width:1500px){.grid,.grid.cols-cr,.grid.cols-lc{gap:24px}.grid{grid-template-columns:288px minmax(0,1fr) 288px}.grid.cols-cr{grid-template-columns:minmax(0,1fr) 288px}.grid.cols-lc{grid-template-columns:288px minmax(0,1fr)}}
+@media(max-width:1100px){.grid{grid-template-columns:232px minmax(0,1fr) 232px;gap:16px}.grid.cols-cr{grid-template-columns:minmax(0,1fr) 232px}.grid.cols-lc{grid-template-columns:232px minmax(0,1fr)}.column{gap:16px}}
+/* Phones: restated AFTER the ≤1100px rule above, which otherwise wins by source order and left Now a 64px column (25 Oct). */
+@media(max-width:600px){.grid,.grid.cols-cr,.grid.cols-lc,.grid.cols-c{grid-template-columns:1fr}.grid.cols-cr .column:last-child,.grid.cols-lc .column:last-child{display:contents}}
+/* Every card: one radius, one border, one shadow, one padding; the inner padding no longer varies by card type or breakpoint. */
+.widget,.widget.compact-widget{border-radius:var(--r);border:1px solid var(--card-border);box-shadow:var(--card-shadow);background:var(--paper)}
+.widget-inner,.calendar-widget .widget-inner,.note-widget .widget-inner,.story-widget .widget-inner,.signal-widget .widget-inner{padding:var(--pad) var(--pad-x)}
+.story-widget .widget-inner,.signal-widget .widget-inner{padding-bottom:0}
+.story-page{padding:18px var(--pad-x) 18px}.story-footer{padding:11px var(--pad-x)}
+.agent-foot{padding:11px var(--pad-x)}
+.widget-head{min-height:22px;color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.1px}
+.widget-head svg{width:15px;height:15px;color:var(--muted)}
+/* Supporting tier: the same height class, so neighbours read as a set; lists are capped to the tier, not the content. */
+.calendar-widget .date-display{margin:12px 0 10px}.calendar-widget .date-number{font-size:38px;letter-spacing:-1.2px;font-weight:300}
+.calendar-widget .month{font-size:10px;color:var(--muted);text-align:right;line-height:1.5}.calendar-widget .date-label{font-size:9px;letter-spacing:1px;color:var(--faint)}
+.calendar-widget .week{margin:0 0 12px;gap:2px}.calendar-widget .day{font-size:9.5px;padding:3px 0}
+.calendar-widget .panel-sub{padding:4px 0 0!important;font-size:10.5px}.open-time{margin-top:10px;padding-top:8px}
+.waiting-widget .mail-row{padding:11px 0}.waiting-widget .mail-row:last-child{border-bottom:0}
+.people-widget .faces{margin:16px 0 12px}
+.know-list .mail-row{padding:11px 0}
+/* The decision note is the same card with a warm surface: same radius, padding, type roles. The colour alone says "decision". */
+.note-widget{background:var(--warm);border-color:var(--warm-border);box-shadow:var(--card-shadow)}
+.note-head{color:var(--warm-muted);font-size:9.5px;font-weight:550}.note-question{color:var(--warm-ink);font-size:17px;margin:12px 0 6px}.note-meta{color:var(--warm-muted);font-size:10.5px}
+.note-actions{margin-top:12px}.note-widget .yes{background:var(--paper);color:var(--ink);border:1px solid var(--warm-border)}
+/* Text roles across the canvas: titles and actions dark, explanations mid, meta quiet but legible. */
+.canvas-top h1{color:var(--ink);font-weight:500}.canvas-top p{color:var(--muted);font-size:11.5px}
+.story-page h2{color:var(--ink)}.story-summary{color:var(--muted);font-size:11.5px}
+.story-person b{color:var(--ink)}.story-person span,.story-status,.src,.trail-line,.mail-text p,.panel-sub,.agent-foot,.textbtn,.deck-position,.held-note,.story-footer .reply-agent,.live-text small,.open-time,.tasks-sub,.empty-line,.notice-line{color:var(--faint)}
+.story-summary,.panel-sub,.empty p,.peek-copy{color:var(--muted)}
+.trail-line b,.mail-text b,.compact-row b{color:var(--ink)}
+.textbtn:hover,.more:hover{color:var(--ink)}
+.story-status{color:#a0875a}[data-theme=dark] .story-status{color:#d3b985}
+.canvas-tools .textbtn{color:var(--muted)}.canvas-tools .textbtn:hover{color:var(--ink)}
+.space{color:var(--muted)}.space.active{color:var(--ink)}
+.watching{color:var(--muted)}
+.chip{color:var(--ink);border-color:var(--card-border)}
+.compact-row span{color:var(--muted)}
+/* Capability marks: the Orbit's sphere construction, tinted per capability (dark body, two blooms, one highlight). */
+.agent-mark{background:radial-gradient(circle at 30% 26%,#ffffff80 0,#ffffff00 30%),radial-gradient(circle at 68% 72%,color-mix(in srgb,var(--agent,#b1c8e3) 85%,#fff) 0,transparent 42%),radial-gradient(circle at 36% 40%,color-mix(in srgb,var(--agent,#b1c8e3) 70%,#3A3F66),color-mix(in srgb,var(--agent,#b1c8e3) 38%,#171A2E) 62%,#0B0C18 100%);box-shadow:inset 0 0 1px #ffffff55}
+.src i{background:var(--c)}
+/* The rail is quiet until you reach for it: narrower, dimmer marks, no caption; hover or open brings names and states. */
+.dock-area{opacity:.78;transition:opacity .25s}.dock-area:hover,.dock-area.rail-open{opacity:1}
+.presence-rail{width:40px;padding:8px 4px;border-color:var(--card-border);background:color-mix(in srgb,var(--paper) 72%,transparent)}
+.presence-agent{height:42px}.presence-rail .agent-mark{width:18px;height:18px}
+.presence-rail:hover,.rail-open .presence-rail{width:168px}
+.rail-caption{display:none}.presence-rail:hover .rail-caption,.rail-open .rail-caption{display:block;opacity:1;height:auto;padding:2px 0 6px;color:var(--faint)}
+.rail-label{color:var(--ink);font-weight:550}.rail-label small{color:var(--faint)}
+.rail-receipts{margin-top:6px;padding:9px 6px}
+/* ───────── Arrange (3K.5): zero chrome at rest; while arranging, a grip and a ··· menu per movable card, a quiet tag on
+   fixed ones. The cards keep their size and place; only the outline says what moves. ───────── */
+.edit-layout .widget[draggable="true"]{outline:1px dashed color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px;cursor:grab}
+.edit-layout .widget[draggable="true"]:active{cursor:grabbing}
+.edit-layout .widget.fixed{outline:none;opacity:.78}
+.edit-layout .widget.dragging{opacity:.4}
+.edit-layout .widget.drop-here{outline:2px solid var(--blue);outline-offset:2px}
+.widget-tools{position:absolute;right:10px;top:9px;z-index:4;display:flex;align-items:center;gap:2px;padding:0;background:transparent;border:0}
+.widget-tools .grip{font-size:13px;line-height:1;padding:3px 4px;color:var(--faint);cursor:grab;user-select:none}
+.widget-tools .dots{font-size:12px;letter-spacing:1px;line-height:1;width:26px;height:22px;border-radius:8px;color:var(--muted);background:color-mix(in srgb,var(--paper) 70%,var(--soft))}
+.widget-tools .dots:hover,.widget-tools .dots[aria-expanded="true"]{background:var(--soft);color:var(--ink)}
+.arrange-menu{position:absolute;right:0;top:28px;min-width:168px;display:flex;flex-direction:column;gap:1px;padding:5px;border-radius:12px;background:var(--paper);border:1px solid var(--card-border);box-shadow:0 18px 40px -16px #1c323544;animation:arrive .14s}
+.arrange-menu button{text-align:left;font-size:11px;padding:8px 10px;border-radius:8px;color:var(--ink)}
+.arrange-menu button:hover:not(:disabled){background:var(--soft)}
+.arrange-menu button.danger{color:#9a5a3e}[data-theme=dark] .arrange-menu button.danger{color:#d3a985}
+.fixed-tag{right:12px;top:12px;font-size:8px;color:var(--faint);background:var(--soft);border-radius:8px;padding:4px 8px}
+.edit-layout .widget.fixed>.widget-inner{padding-top:var(--pad)}
+.arrange-bar{margin:-4px 0 var(--gap);padding:10px 10px 10px 16px;border:1px dashed color-mix(in srgb,var(--blue) 40%,transparent);border-radius:14px;background:color-mix(in srgb,var(--paper) 60%,transparent);font-size:10.5px;color:var(--muted)}
+.arrange-bar b{color:var(--ink)}.arrange-bar .chip{font-size:10px;padding:5px 11px;background:var(--paper)}
+.arrange-bar .primary{margin-left:auto;padding:8px 14px}
+.arrange-hidden{color:var(--faint);margin-left:6px}
+/* Live Now follows the same roles. */
+.live-pill{font-size:9.5px;color:#9b7f4f;border-color:color-mix(in srgb,#c9a96a 40%,var(--card-border))}.live-pill b{color:var(--ink)}
+[data-theme=dark] .live-pill{color:#d3b985}
+.live-items{border-color:color-mix(in srgb,#c9a96a 30%,var(--card-border))}
+/* ───────── Phase 3L: the next move on a card, the context block in detail, deterministic detail states, capability rows. ───────── */
+.next-move{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--warm) 55%,var(--paper));border:1px solid var(--warm-border)}
+.next-move .field-label{color:var(--warm-muted)}.nm-move{margin-top:6px;font-size:12px;line-height:1.55;color:var(--ink)}
+.nm-approve{margin-top:6px;font-size:10.5px;line-height:1.55;color:var(--muted)}.nm-approve b,.ctx-line b{font-weight:600;color:var(--ink)}
+.nm-note{margin-top:6px;font-size:10.5px;color:#9a6a3e}[data-theme=dark] .nm-note{color:#d3b985}
+.detail-block.context{background:color-mix(in srgb,var(--warm) 55%,var(--paper));border:1px solid var(--warm-border)}
+.ctx-line{font-size:11.5px;line-height:1.6;color:var(--ink);padding:4px 0}.detail-block.context .pill{max-width:46%;white-space:normal;text-align:right;line-height:1.3}
+.detail-state{display:flex;align-items:center;gap:10px;padding:12px 0}.detail-state small{color:var(--faint)}.detail-state.error{color:#9a6a3e}[data-theme=dark] .detail-state.error{color:#d3b985}
+.peek-rows{margin-top:4px}.peek-row{padding:9px 0}.peek-row .avatar{width:26px;height:26px;font-size:9px}.peek-row .mail-text b{font-size:10.5px}.peek-row .mail-text p{font-size:9.5px}.peek-row:last-child{border-bottom:0}
+/* ───────── Phase 3M: identity frame, rail settings, feedback. ───────── */
+.orb,.orbit-core.small,.orbit-fallback{background-image:var(--orb-frame,none);background-size:118% 118%;background-position:center;background-repeat:no-repeat}
+:root:not([style*="--orb-frame"]) .orb,:root:not([style*="--orb-frame"]) .orbit-core.small{background-image:radial-gradient(circle at 30% 26%,#ffffff6e 0,#ffffff00 32%),radial-gradient(circle at 68% 70%,#64E8FFcc 0,#64E8FF00 36%),radial-gradient(circle at 30% 68%,#9B6BFFcc 0,#9B6BFF00 38%),radial-gradient(circle at 62% 30%,#5B7CFFd9 0,#5B7CFF00 40%),radial-gradient(circle at 35% 40%,#3A3F66,#171A2E 55%,#0B0C18 100%);background-size:auto}
+.orb,.orbit-core.small{box-shadow:none;background-color:transparent}
+.rail-gear{margin-top:0;padding-top:6px;color:var(--faint)}.rail-gear svg{width:15px;height:15px}
+.rail-expand{position:fixed;right:0;top:50%;transform:translateY(-50%);width:14px;height:64px;border-radius:12px 0 0 12px;border:1px solid var(--card-border);border-right:0;background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(12px);display:grid;place-items:center;gap:3px;padding:0}
+.rail-expand span{display:block;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.rail-config{display:flex;flex-direction:column;gap:2px;margin:10px 0 4px}
+.rail-row{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:10px}.rail-row.off{opacity:.5}
+.rail-row .agent-mark{width:16px;height:16px}.rail-row-name{flex:1;font-size:11px;color:var(--ink);line-height:1.2}.rail-row-name small{display:block;font-size:9px;color:var(--faint)}
+.rail-row button{font-size:10px;color:var(--muted);padding:4px 6px;border-radius:7px;background:var(--soft)}.rail-row button:hover:not(:disabled){color:var(--ink)}
+.agent-peek .panel-actions{display:flex;gap:8px;align-items:center;margin-top:12px}
+.feedback-btn{position:fixed;left:22px;bottom:40px;z-index:12;display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:550;color:var(--muted);padding:6px 10px 6px 8px;border-radius:999px;border:1px solid var(--card-border);background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(10px);box-shadow:0 4px 14px -8px #1c323533}
+.feedback-btn svg{width:13px;height:13px;color:var(--muted)}
+.feedback-btn:hover{color:var(--ink);background:var(--paper);filter:none}.feedback-btn:hover svg{color:var(--ink)}
+@media(max-width:600px){.feedback-btn{bottom:22px;left:10px}}
+.fb-text{width:100%;margin-top:12px;min-height:110px}
+.fb-shot{margin-top:12px}.fb-tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fb-canvas{display:block;max-width:100%;border-radius:12px;border:1px solid var(--card-border);cursor:crosshair;touch-action:none}
+/* ───────── First read: one stable state until the first authoritative projection. ───────── */
+.first-read{max-width:620px;margin:8px auto 0;padding:28px 24px;border-radius:var(--r);background:var(--paper);border:1px solid var(--card-border);box-shadow:var(--card-shadow);display:flex;align-items:center;gap:16px}
+.first-read .orb{width:34px;height:34px;flex-shrink:0}.first-read p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+/* The first read's way out (Try again / Reconnect / Connect): one primary control, right-aligned, link or button alike. */
+.first-read .primary{margin:0 0 0 auto;flex-shrink:0;text-decoration:none;white-space:nowrap}.first-read p b{color:var(--ink);font-weight:550}@media(max-width:600px){.first-read{flex-wrap:wrap}.first-read .primary{margin-left:0}}
+/* ───────── Composer (V5 port): one canvas, @people picker, recipient chips. ───────── */
+.ocanvas{position:relative}.ocanvas textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.6;color:var(--ink);background:var(--paper);resize:vertical;min-height:140px}
+.ocanvas textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.omention{position:absolute;left:14px;top:calc(100% - 6px);z-index:9;min-width:280px;max-width:380px;padding:6px;border-radius:14px;background:var(--paper);border:1px solid var(--card-border);box-shadow:0 18px 50px -18px #1c323555;animation:arrive .12s}
+.omention [role=option]{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer}.omention [role=option].on{background:color-mix(in srgb,var(--blue) 10%,var(--paper))}
+.omention i,.ochip i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(150deg,#3B3B4E,#6D6A8C);color:#fff;font-style:normal;font-size:10px;font-weight:600;flex-shrink:0}
+.omention b{display:block;font-size:13px;font-weight:600;color:var(--ink)}.omention small{display:block;font-size:11px;color:var(--muted)}
+.orecipients{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
+.oadd{display:inline-flex;align-items:center;gap:6px}.oadd input{font:inherit;font-size:12.5px;padding:4px 8px;border-radius:999px;border:1px solid var(--card-border);background:var(--paper);color:var(--ink);min-width:200px}.oaddbtn{font-size:12px}
+.oread{font:inherit;font-size:14px;color:var(--ink);padding:8px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--card-border)}.obody{white-space:pre-wrap;max-height:40vh;overflow:auto;line-height:1.45}
+.oreceipt{padding:14px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--card-border);font-size:14px;line-height:1.5}.oreceipt small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+.ochip{display:inline-flex;align-items:center;gap:7px;padding:3px 8px 3px 3px;border-radius:999px;border:1px solid var(--card-border);background:var(--soft);font-size:12.5px;font-weight:550;color:var(--ink)}
+.ochip i{width:22px;height:22px;font-size:9px}.ochip button{border:0;background:transparent;color:var(--muted);font-size:14px;line-height:1;padding:0 2px;cursor:pointer}.ochip button:hover{color:var(--ink)}
+.ointro b{color:var(--ink)}
+.ochip small{color:var(--muted);font-weight:400;font-size:11px}
+/* The first read and every refresh breathe with the orb (the brand's own presence-breathe); the status dot pulses while a
+   read runs. Both stop under prefers-reduced-motion like every other motion on the canvas. */
+.first-read .orb{animation:orbit-breathe 2.4s ease-in-out infinite}
+.watching.checking i{background:#a9c5e5;animation:live-ping 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.first-read .orb,.watching.checking i{animation:none!important}}

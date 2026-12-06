@@ -1,0 +1,7 @@
+{
+  "app": "npx tsc -p . && node dist/bin/xaviour.js",
+  "context": {
+    "@aws-cdk/aws-ecs:removeDefaultDesiredCount": true,
+    "@aws-cdk/core:checkSecretUsage": true
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+dist
+cdk.out
+cdk.context.json
+
+# There is deliberately no accounts file to ignore. The AWS account id is
+# supplied per-invocation with `-c accountId=…` or XAVIOUR_ACCOUNT_ID, so it is
+# never written to disk in this tree in the first place.

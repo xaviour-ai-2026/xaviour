@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Xaviour V4 · Intelligence Canvas, bound to the production vNext API (served at /v4 by apps/web/server/vnext/v4.ts,
+     per-user flag). Every card, count, draft and outcome comes from /api/vnext/* and /api/data; no sample data, no
+     third-party request. Design source: prototypes/xaviour-v4 (approved 27 Oct 2026). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xaviour · Communication OS</title>
+<link rel="stylesheet" href="v4.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Xaviour">
+    <div class="ws"><span class="orb"></span><b>xaviour</b></div>
+    <nav class="nav" id="nav" aria-label="Spaces"></nav>
+    <div class="agents" id="agents"></div>
+    <div class="side-foot"><span class="av me" id="me"></span><span class="acct" id="acct"></span>
+      <button class="icon" data-act="more" aria-label="More: appearance and mailbox" title="More"><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12.5" cy="8" r="1"/></svg></button></div>
+  </aside>
+  <section class="main">
+    <header class="top"><span class="orb top-orb"></span><div class="crumb" id="crumb"></div><span class="status" id="status" role="status" aria-live="polite"></span></header>
+    <div class="scroll" id="scroll"><div class="view" id="view"></div></div>
+  </section>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Spaces"></nav>
+
+<div class="orbit" id="orbit">
+  <div class="orbit-pop" id="orbit-pop" role="dialog" aria-label="Xaviour" hidden></div>
+  <div class="orbit-cap">
+    <button class="orbit-pen" data-act="compose" aria-label="Write a new email with Xaviour (C)" title="New email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.2L16.8 4.2a2.05 2.05 0 0 1 2.9 2.9L8.2 18.8 4 20Z"/><path d="M14.5 6.5l3 3"/></svg></button>
+    <button class="orbit-btn" id="orbit-btn" data-act="orb" aria-label="Ask Xaviour (⌘K)" aria-expanded="false"><canvas id="orbit-canvas" aria-hidden="true"></canvas><span class="orb orbit-still"></span></button>
+  </div>
+</div>
+
+<div class="menu" id="menu" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="v4-api.js"></script>
+<script src="orb-engine.js"></script>
+<script src="v4.js"></script>
+<script src="v4-focus.js"></script>
+<script src="v4-handled.js"></script>
+<script src="v4-compose.js"></script>
+<script src="v4-orb.js"></script>
+</body>
+</html>

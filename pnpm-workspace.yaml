@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+# sharp's postinstall stays blocked: we don't use next/image yet, and no
+# lifecycle scripts run without review (supply-chain rule).
+allowBuilds:
+  sharp: false
+
+# CASA 6.1.1 (2026-09-03): next@15.5.24 pins postcss 8.4.31 exactly (CVE-2026-45623/73646/41305/69153).
+# 8.5.x is a compatible minor of the same major; the override resolves BOTH the Next and Tailwind copies to one patched version.
+overrides:
+  postcss: 8.5.26

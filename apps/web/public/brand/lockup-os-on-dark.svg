@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 40" width="214" height="40" fill="none">
+<defs>
+<linearGradient id="lod-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55658c"/><stop offset="1" stop-color="#3c4a6b"/></linearGradient>
+<linearGradient id="lod-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3750"/><stop offset="1" stop-color="#394766"/></linearGradient>
+<linearGradient id="lod-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#2b3750"/><stop offset="1" stop-color="#394766"/></linearGradient>
+<linearGradient id="lod-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#333f5c"/><stop offset="1" stop-color="#242e44"/></linearGradient>
+<radialGradient id="lod-beam" cx="0.5" cy="0.5953125" r="0.55">
+  <stop offset="0" stop-color="#dcecff"/><stop offset="0.10" stop-color="#66a8ff"/>
+  <stop offset="0.38" stop-color="#1f6ff5"/><stop offset="1" stop-color="#0c46bd"/>
+</radialGradient>
+<radialGradient id="lod-core" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
+  <stop offset="0.22" stop-color="#cfe4ff" stop-opacity=".5"/>
+  <stop offset="1" stop-color="#4f9dff" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="lod-sil"><path d="M13.88 5.61 Q16 4.1 18.12 5.61 L26.83 11.79 Q28.95 13.3 28.95 15.9 L28.95 25.3 Q28.95 27.9 26.35 27.9 L5.65 27.9 Q3.05 27.9 3.05 25.3 L3.05 15.9 Q3.05 13.3 5.17 11.79 Z"/></clipPath>
+<mask id="lod-cut"><rect width="32" height="32" fill="#fff"/>
+  <path d="M16 19.05 L-3.42 10.43 M16 19.05 L35.42 10.43 M16 19.05 L-3.42 32.32 M16 19.05 L35.42 32.32" stroke="#000" stroke-width="2.05" stroke-linecap="round"/></mask>
+</defs>
+<g transform="translate(0 1) scale(1.1875)">
+<g clip-path="url(#lod-sil)">
+  <rect width="32" height="32" fill="#28324a"/>
+  <rect class="xv-beam" width="32" height="32" fill="url(#lod-beam)"/>
+  <g mask="url(#lod-cut)">
+    <path d="M16 4.1 L3.05 13.3 L16 19.05 L28.95 13.3 Z" fill="url(#lod-t)"/>
+    <path d="M3.05 13.3 L16 19.05 L3.05 27.9 Z" fill="url(#lod-l)"/>
+    <path d="M28.95 13.3 L16 19.05 L28.95 27.9 Z" fill="url(#lod-r)"/>
+    <path d="M3.05 27.9 L16 19.05 L28.95 27.9 Z" fill="url(#lod-b)"/>
+    <path d="M3.05 13.3 L16 19.05 L28.95 13.3" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="0.72" stroke-linejoin="round"/>
+  </g>
+</g>
+<circle class="xv-core" cx="16" cy="19.05" r="4.4" fill="url(#lod-core)"/>
+<path d="M13.88 5.61 Q16 4.1 18.12 5.61 L26.83 11.79 Q28.95 13.3 28.95 15.9 L28.95 25.3 Q28.95 27.9 26.35 27.9 L5.65 27.9 Q3.05 27.9 3.05 25.3 L3.05 15.9 Q3.05 13.3 5.17 11.79 Z" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="0.9"/>
+</g>
+<text x="50" y="17.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="19.5" font-weight="640" letter-spacing="-0.5" fill="#ffffff">Xaviour</text>
+<text x="50" y="33" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="9.4" font-weight="600" letter-spacing="1.55" fill="#7db4ff">COMMUNICATION OS</text>
+</svg>

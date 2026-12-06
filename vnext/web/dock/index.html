@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Xaviour Dock & Focus, served at /dock (server/vnext/v4.ts) beside V4, behind the same gate. The Calm Dock approved
+     9 Nov 2026: a greeting and a short list of calm cards, a labelled floating dock (Today · Catch up · Waiting · People ·
+     Tidy), the Ask Xaviour orb → a full-screen Focus with the
+     conversation on the left and the recommendation, draft and actions on the right. Every card, count and outcome
+     comes from the existing /api/vnext/* and /api/data endpoints through V4's binding (v4-api.js). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xaviour</title>
+<link rel="stylesheet" href="dock.css">
+<link rel="stylesheet" href="dock-calm.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="orb" aria-hidden="true"></span>Xaviour</div>
+  <div class="day" id="day" aria-live="polite"></div>
+  <button class="icon-btn" id="setBtn" aria-label="View options" aria-expanded="false" aria-controls="pop">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  <button class="me" id="meBtn" aria-label="Account and settings" aria-expanded="false" aria-controls="settings" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></button>
+</header>
+
+<div class="pop glass" id="pop" role="dialog" aria-label="View options">
+  <h4>View</h4>
+  <div class="row">Card size<div class="seg" role="group" aria-label="Card size">
+    <button data-density="comfortable" aria-pressed="true">Roomy</button><button data-density="compact" aria-pressed="false">Compact</button></div></div>
+  <button class="row" role="switch" data-toggle="ai" aria-checked="true" style="width:100%;text-align:left">
+    <span>Show Xaviour’s recommendation on cards<small>One line under each card</small></span><span class="switch"></span></button>
+  <h4>Dock</h4>
+  <div class="row"><span>Drag icons in the dock to reorder<small>Show, hide and order them in Settings (your avatar)</small></span></div>
+</div>
+
+<section class="sv" id="settings" data-panel="settings" aria-labelledby="setTitle" hidden>
+  <div class="sv-head">
+    <button class="back" data-close-settings aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span id="svBack">Today</span></button>
+    <h1 id="setTitle" tabindex="-1">Settings</h1>
+    <p class="lede"><span id="acctName">Your mailbox</span> · <span id="saveState">Saved on this device</span></p></div>
+  <div class="sv-grid">
+    <nav class="sv-nav" aria-label="Settings sections">
+      <button data-sv-jump="set-accounts">Connected account</button><button data-sv-jump="set-dock">Dock &amp; categories</button>
+      <button data-sv-jump="set-display">Appearance &amp; accessibility</button><button data-sv-jump="set-feedback">Send feedback</button><button data-sv-jump="set-privacy">Your account &amp; data</button></nav>
+    <div class="sv-main">
+      <section class="sv-card" id="set-accounts" aria-labelledby="h-accts"><h2 id="h-accts">Connected account</h2>
+        <div class="row acct on"><span class="mark" aria-hidden="true">G</span><span>Gmail<small><span class="dot-s"></span><span id="acctState">Connected</span></small></span></div>
+        <label class="row" for="nameIn">What should Xaviour call you?<input id="nameIn" class="name-in" maxlength="30" autocomplete="given-name" placeholder="Your first name"></label>
+        <p class="note" id="acctNote">Xaviour reads what it stored for your connected Gmail. Nothing changes in your mail unless you approve it.</p></section>
+
+      <section class="sv-card" id="set-dock" aria-labelledby="h-dock"><h2 id="h-dock">Dock &amp; categories</h2>
+        <div id="dockPrefs" role="list" aria-label="Dock categories"></div>
+        <button class="row sw" role="switch" data-set="dock.badges" aria-checked="true"><span>Counts on the dock<small>Numbers on each category</small></span><span class="switch"></span></button>
+        <p class="note">Hide what you don’t use; reorder here or by dragging in the dock. Number keys follow this order.</p></section>
+
+      <section class="sv-card" id="set-display" aria-labelledby="h-display"><h2 id="h-display">Appearance &amp; accessibility</h2>
+        <div class="row">Text size<div class="seg" role="group" aria-label="Text size" data-set="display.text">
+          <button data-val="standard" aria-pressed="true">Default</button><button data-val="large" aria-pressed="false">Large</button><button data-val="larger" aria-pressed="false">Larger</button></div></div>
+        <button class="row sw" role="switch" data-set="display.reduceMotion" aria-checked="false"><span>Reduce motion<small>No morphs, slides or dock magnification</small></span><span class="switch"></span></button>
+        <button class="row sw" role="switch" data-set="display.contrast" aria-checked="false"><span>Higher contrast<small>Darker text, firmer edges, solid surfaces</small></span><span class="switch"></span></button></section>
+
+      <section class="sv-card" id="set-feedback" aria-labelledby="h-fb"><h2 id="h-fb">Send feedback</h2>
+        <form id="fbForm" novalidate><div class="row">What is it?<select id="fbType" aria-label="Feedback type"><option value="bug">Report an issue</option><option value="idea">Suggest an improvement</option><option value="confusing">Something was confusing</option></select></div>
+          <label class="sr-only" for="fbMsg">Your feedback</label><textarea id="fbMsg" maxlength="2000" rows="4" placeholder="What happened, or what would make Xaviour better?"></textarea>
+          <p class="note">Only what you type is sent. Your email is never attached.</p><button class="pill-btn" type="submit">Send feedback</button><p class="note" id="fbOut" role="status"></p></form></section>
+
+      <section class="sv-card" id="set-privacy" aria-labelledby="h-priv"><h2 id="h-priv">Your account &amp; data</h2>
+        <div class="row">Disconnect Google<button class="pill-btn" id="disconnectBtn" type="button">Disconnect</button></div>
+        <p class="note" id="acctOut" role="status"></p>
+        <div class="row">Delete your account and data<a class="pill-btn" href="mailto:privacy@xaviour.ai?subject=Delete%20my%20Xaviour%20account%20and%20data">Request deletion</a></div>
+        <p class="note">We erase your Xaviour data and confirm by email, within one month. <a href="https://xaviour.ai/privacy">Privacy</a> · <a href="https://xaviour.ai/terms">Terms</a></p>
+        <div class="row">Sign out of Xaviour<button class="pill-btn" id="signOutBtn" type="button">Sign out</button></div></section>
+
+      <div class="sv-foot"><span>These preferences are saved on this device only.</span><button class="pill-btn" data-reset-settings>Reset to defaults</button></div>
+    </div>
+  </div>
+</section>
+
+<main class="stage" id="stage">
+  <div class="stage-head">
+    <div><h1 id="title"></h1><p class="lede" id="lede"></p><p class="fresh" id="fresh" aria-live="polite"></p></div>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<nav class="dock glass" id="dock" aria-label="Categories"></nav>
+<button class="cd-xav" id="xavBtn" aria-label="Ask Xaviour"><span class="cd-xav-tip">Ask Xaviour</span><span class="orb" aria-hidden="true"></span></button>
+<div id="calmPop" hidden></div>
+<div class="scrim" id="scrim"></div>
+<section class="focus" id="focus" role="dialog" aria-modal="true" aria-labelledby="fName"></section>
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button id="undo">Undo</button></div>
+
+<script src="/v4/assets/v4-api.js"></script>
+<script src="dock-logic.js"></script>
+<script src="dock-brief.js"></script>
+<script src="dock-calm.js"></script>
+<script src="dock.js"></script>
+<script src="dock-focus.js"></script>
+<script src="dock-compose.js"></script>
+<script src="dock-tidy.js"></script>
+<script src="dock-account.js"></script>
+</body>
+</html>

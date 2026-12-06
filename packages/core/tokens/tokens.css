@@ -1,0 +1,91 @@
+/*
+ * Xaviour design tokens.
+ * Extracted 1:1 from design-reference/xaviour-final-lock.html (:root block).
+ * This file is the single CSS source of truth; index.ts mirrors it for TS use.
+ */
+:root {
+  --page: #dfe3df;
+  --app: #f7f8f5;
+  --paper: #ffffff;
+  --paper-2: #fbfcfa;
+  --ink: #0e1014;
+  --ink-2: #30343b;
+  --muted: #70757e;
+  --faint: #a3a8b0;
+  --line: rgba(14, 16, 20, 0.075);
+  --line-2: rgba(14, 16, 20, 0.125);
+  --blue: #1265f2;
+  --blue-dark: #084ec7;
+  --blue-soft: rgba(18, 101, 242, 0.085);
+  --green: #12855d;
+  --green-soft: rgba(18, 133, 93, 0.09);
+  --amber: #b8730b;
+  --amber-soft: rgba(184, 115, 11, 0.1);
+  --red: #ca4c4c;
+  --red-soft: rgba(202, 76, 76, 0.095);
+  --violet: #7156d8;
+  --violet-soft: rgba(113, 86, 216, 0.09);
+  --shadow-app: 0 45px 120px rgba(27, 31, 37, 0.2), 0 12px 36px rgba(27, 31, 37, 0.09);
+  --shadow-card: 0 35px 95px rgba(25, 29, 35, 0.12), 0 5px 16px rgba(25, 29, 35, 0.055);
+  --shadow-float: 0 34px 100px rgba(22, 25, 31, 0.21), 0 7px 24px rgba(22, 25, 31, 0.08);
+  --spring: cubic-bezier(0.2, 0.84, 0.2, 1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    Inter, "Segoe UI", sans-serif;
+
+  /*
+   * Chrome scale (Loop 3.4): dimensions and type interpolate linearly from
+   * their design-lock size at 1280px viewport to ~+25-30% at 2560px.
+   * Formula: clamp(MIN, calc((2*MIN - MAX)px + ((MAX-MIN)/12.8)vw), MAX).
+   * Hairlines, borders and shadows deliberately do NOT scale.
+   * All future chrome (Signals tabs, Calendar tab, Ask pill) must use these.
+   */
+  --chrome-topbar-h: clamp(72px, calc(54px + 1.40625vw), 90px);
+  --chrome-mark: clamp(35px, calc(26px + 0.703125vw), 44px);
+  --chrome-icon: clamp(18px, calc(14px + 0.3125vw), 22px);
+  --chrome-brand-font: clamp(14px, calc(11px + 0.234375vw), 17px);
+  --chrome-brand-sub: clamp(10.5px, calc(8.5px + 0.15625vw), 12.5px);
+  --chrome-nav-font: clamp(12px, calc(9px + 0.234375vw), 15px);
+  --chrome-nav-btn-h: clamp(34px, calc(26px + 0.625vw), 42px);
+  --chrome-nav-pad-x: clamp(15px, calc(11px + 0.3125vw), 19px);
+  --chrome-badge: clamp(18px, calc(14px + 0.3125vw), 22px);
+  --chrome-badge-font: clamp(9px, calc(7px + 0.15625vw), 11px);
+  --chrome-chip-h: clamp(44px, calc(36px + 0.625vw), 52px);
+  --chrome-chip-font: clamp(12.5px, calc(10px + 0.1953125vw), 15px);
+  --chrome-chip-sub: clamp(11.5px, calc(9.5px + 0.15625vw), 13.5px);
+
+  /* Edge chrome (Signals dock, Calendar panel) — same 1280→2560 interpolation. */
+  --chrome-edge-tab-w: clamp(29px, calc(22px + 0.546875vw), 36px);
+  --chrome-edge-tab-h: clamp(112px, calc(84px + 2.1875vw), 140px);
+  --chrome-live-btn: clamp(53px, calc(40px + 1.015625vw), 66px);
+  --chrome-flyout-w: clamp(390px, calc(310px + 6.25vw), 470px);
+  --chrome-drawer-w: clamp(456px, calc(362px + 7.34375vw), 550px);
+  --chrome-dock-h: clamp(55px, calc(42px + 1.015625vw), 68px);
+
+  /* Interior content ceiling scales in sympathy with the chrome. */
+  --stage-max-w: clamp(1000px, 62vw, 1280px);
+
+  /*
+   * Vertical rhythm (Loop 6.1 density calibration): key vertical dimensions
+   * are viewport-height-aware so every space shows its promise + first
+   * actionable content without scrolling at >=1280x800.
+   */
+  --type-hero: min(clamp(42px, 4.4vw, 64px), 7vh);
+  --rhythm-stage-pt: clamp(22px, 3vh, 44px);
+  /* Bottom padding: the Ask orb rests bottom-right, so only modest clearance
+     on wide viewports (the content column never reaches the corner there). */
+  --rhythm-stage-pb: clamp(20px, 3.5vh, 48px);
+}
+
+/* Below ~1400px the centered column's right edge can reach the orb's corner —
+   reserve the orb's height so scrolled content never sits under it. */
+@media (max-width: 1400px) {
+  :root {
+    --rhythm-stage-pb: calc(var(--chrome-dock-h) + 28px);
+    /* These five sat outside the rule since Phase 1 (invalid CSS, dropped by browsers; Turbopack dev refuses to compile it). */
+    --rhythm-hero-mb: clamp(16px, 2.4vh, 28px);
+    --rhythm-hero-copy-mt: clamp(8px, 1.4vh, 16px);
+    --rhythm-card-pt: clamp(18px, 2.6vh, 30px);
+    --rhythm-card-pb: clamp(16px, 2.4vh, 28px);
+    --rhythm-block-gap: clamp(14px, 2.1vh, 25px);
+  }
+}

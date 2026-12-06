@@ -1,0 +1,10 @@
+{
+  "name": "xaviour",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @xaviour/web dev",
+    "build": "pnpm --filter @xaviour/web build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "packageManager": "pnpm@11.1.3"
+}

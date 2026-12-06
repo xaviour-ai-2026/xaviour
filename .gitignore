@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+.next-e2e/
+.next-preview/
+.next-uat/
+.next-mock/
+.next-film/
+.next-mobile/
+out/
+dist/
+*.tsbuildinfo
+.vercel/
+
+# Test output
+test-results/
+playwright-report/
+playwright/.cache/
+coverage/
+
+# Secrets — never committed. Only 1Password references and item names (never values) may live in .env.op
+.env
+.env.*
+!.env.op
+!.env.example
+*.pem
+*.key
+.aws/
+
+# OS
+.DS_Store
+.xaviour-cache/
+
+# Film capture pipeline: build output + raw captures (source lives in app/film)
+.next-film/
+film-capture/
+
+# CI synth output — regenerated, never reviewed as source
+cdk.out.ci/

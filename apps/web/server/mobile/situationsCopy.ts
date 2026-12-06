@@ -1,0 +1,248 @@
+/**
+ * Copy for the vNext mobile projection, in the request's language (English / Spanish).
+ *
+ * Only the shell's own words live here — section names, outcome lines, eyebrows, action labels.
+ * Everything describing the user's mail (headlines, narratives, questions, choices) is already
+ * written by the pipeline in the right language and passes through untouched.
+ */
+import { currentLanguage } from "../i18n/context";
+import type { Language } from "../../lib/i18n/locale";
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+const en = {
+  section: {
+    today: { title: "Today", subtitle: "What needs you now or soon" },
+    decide: { title: "Decide", subtitle: "Where Xaviour needs your judgment · it recommends, you decide" },
+    waiting: { title: "Waiting", subtitle: "Others own the next move" },
+    tidy: { title: "Handled", subtitle: "Handled quietly · nothing deleted, everything undoable" },
+  },
+  outcome: {
+    today: (n: number) => (n ? plural(n, "needs you now", "need you now") : "All clear"),
+    decide: (n: number) => (n ? plural(n, "needs your judgment", "need your judgment") : "Nothing to decide"),
+    waiting: (n: number) => (n ? `${n} being watched` : "Nothing being watched"),
+    // `handled` = messages Xaviour actually archived and that are still archived (never the index count).
+    tidy: (handled: number, ready: number) => (handled ? `${handled} handled` : ready ? `${ready} ready to quiet` : "Nothing handled yet"),
+    unknown: "Still reading",
+  },
+  empty: {
+    today: ["You are clear for now.", "Xaviour will bring the next thing when it matters."],
+    decide: ["Nothing needs your judgment.", "Xaviour asks only when it is unsure, or when it matters."],
+    waiting: ["Nobody owes you anything right now.", "Xaviour starts watching when you are waiting on someone."],
+    tidy: ["Nothing here needs you.", "Routine mail Xaviour handles shows up here, with a way back."],
+    unknownTitle: "Still reading your mail.",
+    unknownLine: "This fills in as soon as the first read finishes.",
+    failedLine: "The last refresh did not finish. Xaviour will try again shortly.",
+    disconnectedLine: "Reconnect your Google account so Xaviour can see this again.",
+  },
+  label: {
+    prepared: "Prepared for you",
+    decision: "Needs you",
+    recommends: "Xaviour recommends",
+    notSure: "Xaviour is not sure",
+    forJudgment: "For your judgment",
+    clarify: "Needs clarifying",
+    pastDue: "Past due",
+    watching: "Being watched",
+    youOwe: "You owe a reply",
+    tidyReady: "Ready to quiet",
+    tidyRunning: "Quieting now",
+    tidyDone: "Done quietly",
+  },
+  move: {
+    yours: "Your move",
+    call: "Your call",
+    answer: "Your answer",
+    theirs: (name: string) => `${name.split(/\s+/)[0] ?? name}'s move`,
+  },
+  action: {
+    later: "Later",
+    later_done: "Moved out of the way for now",
+    undo: "Undo",
+    prepareReply: "Prepare a reply",
+    prepareReply_done: "Reply prepared · never sent",
+    saveDraft: "Save to Gmail drafts",
+    saveDraft_done: "Saved in your Gmail drafts · not sent",
+    saveDraft_confirm: (to: string) => ({ title: "Save this reply as a Gmail draft?", message: `It goes to your Drafts${to ? `, addressed to ${to}` : ""}. Nothing is sent.`, confirmLabel: "Save draft", cancelLabel: "Cancel" }),
+    saveNudge: "Save nudge to Gmail drafts",
+    saveNudge_done: "Nudge saved in your Gmail drafts · not sent",
+    saveNudge_confirm: (name: string) => ({ title: "Save this nudge as a Gmail draft?", message: `It goes to your Drafts as a reply to ${name}. Nothing is sent.`, confirmLabel: "Save draft", cancelLabel: "Cancel" }),
+    markEscalated: "Mark as escalated",
+    markEscalated_done: "Marked as escalated",
+    learn: "Do the same next time",
+    learn_confirm: { title: "Handle messages like this the same way next time?", message: "Xaviour will remember this choice for this sender.", confirmLabel: "Yes, learn this", cancelLabel: "Just this once" },
+    learn_done: "Xaviour will remember",
+    answered: "Thanks · recorded",
+    notImportant: "Not important to me",
+    notImportant_done: "Noted · Xaviour will learn from this",
+    tidyStart: (n: number) => (n ? `Let ${n === 1 ? "it" : "them"} go` : "Let them go"),
+    tidyStart_confirm: (n: number) => ({ title: `Quiet ${plural(n, "conversation", "conversations")}?`, message: "They are archived, never deleted. Search still finds every one, and one tap brings them all back.", confirmLabel: "Let them go", cancelLabel: "Not now" }),
+    tidyStart_done: "Quieting now · nothing deleted",
+    tidyUndo: "Bring them back",
+    tidyUndo_done: "Back in your inbox, exactly as they were",
+    resolve: "Done",
+    resolve_done: "Cleared",
+    reveal: "Show code",
+    reveal_done: "Code shown · hidden again in 20 s",
+  },
+  live: {
+    flight: "Departs",
+    delivery: "Arriving",
+    starts: "Starts",
+    code: "Expires",
+    newSignIn: "New sign-in",
+    accountChange: "Account change",
+    nothingNeeded: "Nothing needed from you",
+    checkItWasYou: "Check this was you",
+    codeReady: "Code ready when you need it",
+    clears: "Clears by itself when it is no longer current",
+  },
+  detail: { checked: "What Xaviour checked", why: "Why", you: "You", kept: "Kept back" },
+  tidyTitle: {
+    ready: (n: number) => `${n} can go quiet.`, running: "Quieting them now.",
+    done: (n: number) => `${plural(n, "message", "messages")} handled recently.`,
+    handled: (n: number) => `${plural(n, "message", "messages")} handled quietly.`,
+  },
+  // Truthful metrics (2026-10-06): routine = understood by the classifier; handled = actually archived; verified = confirmed in Gmail.
+  handled: {
+    routine: (n: number) => `${n} routine messages understood`,
+    current: (n: number) => `${plural(n, "message", "messages")} handled`,
+    verified: (n: number) => `${n} confirmed in Gmail`,
+    restored: (n: number) => `${n} brought back`,
+    unknown: (n: number) => `${n} still being checked`,
+    nothingNeeded: "Nothing here needs you.",
+  },
+  jobOutcome: { completed: "Completed", completed_with_issues: "Completed with issues", failed: "Did not complete", unknown: "Checking the outcome" },
+  autoHandle: {
+    title: "Auto Handle",
+    explanation: "Xaviour automatically archives high-confidence routine mail. Protected, uncertain and actionable messages stay visible. Anything Xaviour moves can be brought back.",
+    on: "On", off: "Off",
+  },
+  quiet: (n: number) => `The rest stayed quiet · ${n} routine messages understood`,
+  firstTime: "First time writing to you",
+  gmail: "Gmail",
+  calendar: "Calendar",
+  since: (d: string) => `Since ${d}`,
+};
+
+type Copy = typeof en;
+
+const es: Copy = {
+  section: {
+    today: { title: "Hoy", subtitle: "Lo que te necesita ahora o pronto" },
+    decide: { title: "Decidir", subtitle: "Donde Xaviour necesita tu criterio · recomienda, tú decides" },
+    waiting: { title: "En espera", subtitle: "Otros tienen el siguiente paso" },
+    tidy: { title: "Resuelto", subtitle: "Resuelto en silencio · nada se borra, todo se puede deshacer" },
+  },
+  outcome: {
+    today: (n) => (n ? plural(n, "te necesita ahora", "te necesitan ahora") : "Todo despejado"),
+    decide: (n) => (n ? plural(n, "necesita tu criterio", "necesitan tu criterio") : "Nada que decidir"),
+    waiting: (n) => (n ? `${n} en seguimiento` : "Nada en seguimiento"),
+    tidy: (handled, ready) => (handled ? `${handled} resueltos` : ready ? `${ready} listos para silenciar` : "Nada resuelto todavía"),
+    unknown: "Leyendo todavía",
+  },
+  empty: {
+    today: ["Por ahora no hay nada.", "Xaviour te traerá lo siguiente cuando importe."],
+    decide: ["Nada necesita tu criterio.", "Xaviour solo pregunta cuando duda o cuando importa."],
+    waiting: ["Nadie te debe nada ahora mismo.", "Xaviour empieza a vigilar cuando esperas a alguien."],
+    tidy: ["Nada aquí te necesita.", "El correo rutinario que Xaviour resuelve aparece aquí, con vuelta atrás."],
+    unknownTitle: "Leyendo tu correo todavía.",
+    unknownLine: "Se completa en cuanto termine la primera lectura.",
+    failedLine: "La última actualización no terminó. Xaviour lo reintentará en breve.",
+    disconnectedLine: "Vuelve a conectar tu cuenta de Google para que Xaviour lo vea de nuevo.",
+  },
+  label: {
+    prepared: "Preparado para ti",
+    decision: "Te necesita",
+    recommends: "Xaviour recomienda",
+    notSure: "Xaviour no está seguro",
+    forJudgment: "Para tu criterio",
+    clarify: "Necesita aclararse",
+    pastDue: "Con retraso",
+    watching: "En seguimiento",
+    youOwe: "Debes una respuesta",
+    tidyReady: "Listo para silenciar",
+    tidyRunning: "Silenciando",
+    tidyDone: "Hecho en silencio",
+  },
+  move: {
+    yours: "Te toca",
+    call: "Tu decisión",
+    answer: "Tu respuesta",
+    theirs: (name) => `Le toca a ${name.split(/\s+/)[0] ?? name}`,
+  },
+  action: {
+    later: "Más tarde",
+    later_done: "Apartado por ahora",
+    undo: "Deshacer",
+    prepareReply: "Preparar respuesta",
+    prepareReply_done: "Respuesta preparada · nunca enviada",
+    saveDraft: "Guardar en borradores de Gmail",
+    saveDraft_done: "Guardado en tus borradores de Gmail · no enviado",
+    saveDraft_confirm: (to) => ({ title: "¿Guardar esta respuesta como borrador de Gmail?", message: `Va a tus Borradores${to ? `, dirigida a ${to}` : ""}. No se envía nada.`, confirmLabel: "Guardar borrador", cancelLabel: "Cancelar" }),
+    saveNudge: "Guardar recordatorio en borradores",
+    saveNudge_done: "Recordatorio guardado en tus borradores · no enviado",
+    saveNudge_confirm: (name) => ({ title: "¿Guardar este recordatorio como borrador?", message: `Va a tus Borradores como respuesta a ${name}. No se envía nada.`, confirmLabel: "Guardar borrador", cancelLabel: "Cancelar" }),
+    markEscalated: "Marcar como escalado",
+    markEscalated_done: "Marcado como escalado",
+    learn: "Hacer lo mismo la próxima vez",
+    learn_confirm: { title: "¿Tratar mensajes así igual la próxima vez?", message: "Xaviour recordará esta elección para este remitente.", confirmLabel: "Sí, apréndelo", cancelLabel: "Solo esta vez" },
+    learn_done: "Xaviour lo recordará",
+    answered: "Gracias · registrado",
+    notImportant: "No me importa",
+    notImportant_done: "Anotado · Xaviour aprenderá de esto",
+    tidyStart: () => "Silenciarlos",
+    tidyStart_confirm: (n) => ({ title: `¿Silenciar ${plural(n, "conversación", "conversaciones")}?`, message: "Se archivan, nunca se borran. La búsqueda las sigue encontrando y un toque las devuelve todas.", confirmLabel: "Silenciarlos", cancelLabel: "Ahora no" }),
+    tidyStart_done: "Silenciando · nada se borra",
+    tidyUndo: "Devolverlos",
+    tidyUndo_done: "De vuelta en tu bandeja, tal como estaban",
+    resolve: "Hecho",
+    resolve_done: "Despejado",
+    reveal: "Mostrar código",
+    reveal_done: "Código visible · se oculta en 20 s",
+  },
+  live: {
+    flight: "Sale",
+    delivery: "Llega",
+    starts: "Empieza",
+    code: "Caduca",
+    newSignIn: "Nuevo inicio de sesión",
+    accountChange: "Cambio en tu cuenta",
+    nothingNeeded: "No necesitas hacer nada",
+    checkItWasYou: "Comprueba que fuiste tú",
+    codeReady: "Código listo cuando lo necesites",
+    clears: "Desaparece solo cuando deja de ser actual",
+  },
+  detail: { checked: "Lo que Xaviour comprobó", why: "Por qué", you: "Tú", kept: "Protegidos" },
+  tidyTitle: {
+    ready: (n) => `${n} pueden quedar en silencio.`, running: "Silenciándolos ahora.",
+    done: (n) => `${plural(n, "mensaje resuelto", "mensajes resueltos")} recientemente.`,
+    handled: (n) => `${plural(n, "mensaje resuelto", "mensajes resueltos")} en silencio.`,
+  },
+  handled: {
+    routine: (n) => `${n} mensajes rutinarios entendidos`,
+    current: (n) => `${plural(n, "mensaje resuelto", "mensajes resueltos")}`,
+    verified: (n) => `${n} confirmados en Gmail`,
+    restored: (n) => `${n} devueltos`,
+    unknown: (n) => `${n} aún comprobándose`,
+    nothingNeeded: "Nada aquí te necesita.",
+  },
+  jobOutcome: { completed: "Completado", completed_with_issues: "Completado con incidencias", failed: "No se completó", unknown: "Comprobando el resultado" },
+  autoHandle: {
+    title: "Resolución automática",
+    explanation: "Xaviour archiva automáticamente el correo rutinario del que está seguro. Lo protegido, lo dudoso y lo que requiere acción sigue visible. Todo lo que Xaviour mueve se puede devolver.",
+    on: "Activada", off: "Desactivada",
+  },
+  quiet: (n) => `El resto siguió en calma · ${n} mensajes rutinarios entendidos`,
+  firstTime: "Te escribe por primera vez",
+  gmail: "Gmail",
+  calendar: "Calendario",
+  since: (d) => `Desde ${d}`,
+};
+
+const COPY: Record<Language, Copy> = { en, es };
+
+/** The shell copy for the request's resolved language (English outside a request). */
+export function mobileCopy(): Copy {
+  return COPY[currentLanguage()] ?? en;
+}

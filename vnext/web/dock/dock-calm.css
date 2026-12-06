@@ -1,0 +1,120 @@
+/* Xaviour Dock · the Calm Dock look (approved 9 Nov 2026), loaded after dock.css. Component values are taken from
+   prototypes/xaviour-calm-dock/calm.css: one calm column, softly glowing cards, grouped lists, a labelled floating
+   dock, the dark Xaviour orb, and the bright two-pane pop-up. dock.css keeps Focus, settings, compose, Ask and Tidy. */
+:root{--glow-card:0 0 0 1px rgba(18,101,242,.07),0 1px 2px rgba(14,16,20,.04),0 18px 44px -20px rgba(18,101,242,.24);
+  --glow-lift:0 0 0 1px rgba(18,101,242,.16),0 2px 4px rgba(14,16,20,.04),0 26px 60px -20px rgba(18,101,242,.38)}
+body{background:radial-gradient(70% 50% at 50% -10%,rgba(18,101,242,.08) 0%,transparent 70%),radial-gradient(45% 45% at 0% 100%,rgba(255,236,205,.5) 0%,transparent 70%),var(--bg);background-attachment:fixed}
+
+/* The Xaviour orb: a dark sphere with three lights and a fine ring (the prototype's orb, without its inner markup). */
+.orb{background:radial-gradient(circle at 34% 34%,#cfc4f3 0 9%,transparent 21%),radial-gradient(circle at 65% 39%,#8fecf3 0 7%,transparent 18%),radial-gradient(circle at 49% 68%,#7682ff 0 6%,transparent 17%),radial-gradient(circle at 50% 42%,#262a52 0%,#0d0f1e 78%);
+  box-shadow:0 0 0 1.5px #4d46dc,0 0 0 3px rgba(96,196,206,.28),0 0 14px rgba(86,96,255,.3)}
+.brand .orb{width:26px;height:26px}
+.bar .day{margin-left:auto;color:var(--ink-3);font-size:13px;font-weight:400}
+
+/* The stage: one calm column, 720px wide; the wide two-column People view may use more. */
+.stage{max-width:768px;padding:5vh 24px 170px;justify-content:flex-start;min-height:0;display:block}
+.stage-head{display:block;margin-bottom:30px}
+.stage-head h1{font-size:clamp(30px,5vw,42px);line-height:1.08;text-wrap:balance}
+.stage-head .lede{color:var(--ink-2);font-size:17px;margin:10px 0 0;max-width:52ch;line-height:1.45} .stage-head .lede b{color:var(--ink);font-weight:600}
+.grid{display:flex;flex-direction:column;gap:34px}
+.cd-label{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 10px 4px}
+.cd-note{color:var(--ink-3);font-size:13.5px;margin:10px 4px 0}
+
+/* Calm rows: separate, softly glowing; the glow deepens on hover. (.card is kept as the hook the Dock and tests use.) */
+.cd-cards{display:flex;flex-direction:column;gap:12px}
+.card.cd-row{display:flex;flex-direction:row;gap:14px;align-items:flex-start;width:100%;min-height:0;padding:18px 20px;background:var(--surface);border-radius:20px;box-shadow:var(--glow-card);transition:box-shadow .25s,transform .25s var(--ease);text-align:left}
+.card.cd-row:hover{box-shadow:var(--glow-lift);transform:translateY(-1px)}
+.cd-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--voice);background:var(--voice-soft);flex:none}
+.cd-body{flex:1;min-width:0;display:block}
+.cd-who{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--ink-3);min-width:0}
+.cd-who b{color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cd-who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0} .cd-who time{margin-left:auto;white-space:nowrap;color:var(--ink-3);font-size:13px}
+.card.cd-row h3{font-size:16px;line-height:1.4;font-weight:500;margin:3px 0 2px;letter-spacing:-.005em}
+.card.cd-row .cd-subj{margin:0 0 2px;color:var(--ink-3);font-size:13.5px;-webkit-line-clamp:1}
+.cd-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.cd-ready{display:inline-flex;align-items:flex-start;gap:6px;font-size:13px;font-weight:550;color:var(--voice);background:var(--voice-soft);border-radius:14px;padding:3px 11px 3px 8px;line-height:1.4;text-align:left}
+.cd-ready svg{width:15px;height:15px;margin-top:2px} .cd-ready.them,.cd-ready.none{color:var(--ink-2);background:var(--fill)}
+.no-ai .cd-ready{display:none}
+.cd-chev{color:var(--ink-4);margin-top:9px;width:20px;height:20px;flex:none}
+.cd-clear{text-align:center;padding:44px 0 30px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink-3)}
+.cd-clear .orb{width:92px;height:92px;border-radius:50%;margin-bottom:10px} .cd-clear b{font-size:22px;color:var(--ink);letter-spacing:-.02em}
+
+/* Grouped lists (Catch up, Looked after for you) */
+.cd-list{background:var(--surface);border-radius:var(--r-panel);box-shadow:var(--glow-card);overflow:hidden}
+.cd-catrow{display:flex;gap:14px;align-items:center;width:100%;padding:16px 20px;text-align:left;transition:background .18s}
+.cd-catrow+.cd-catrow{border-top:1px solid var(--hair)} .cd-catrow:hover{background:var(--surface-2)} .cd-catrow .cd-chev{margin:0}
+.cd-num{min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--voice-soft);color:var(--voice);display:grid;place-items:center;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;flex:none}
+.cd-t{flex:1;min-width:0} .cd-t b{font-weight:600;display:block} .cd-t span{color:var(--ink-3);font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-quiet{font-size:13.5px;font-weight:550;padding:8px 14px;border-radius:99px;background:var(--fill);white-space:nowrap;transition:background .18s} .cd-quiet:hover{background:var(--hair-2)}
+.cd-primary{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:11px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600} .cd-primary:disabled{opacity:.5} .cd-primary svg{width:17px;height:17px}
+
+/* Settings: the name for the greeting */
+.name-in{font:inherit;font-size:14.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--hair-2);border-radius:10px;padding:7px 11px;width:190px} .name-in:focus{outline:0;border-color:var(--voice);box-shadow:0 0 0 4px var(--voice-soft)}
+
+/* People */
+.cd-search{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:14px;box-shadow:var(--glow-card);padding:11px 14px;color:var(--ink-4)}
+.cd-search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink)} .cd-search input:focus{outline:0}
+.cd-people{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+.cd-plist{display:flex;flex-direction:column;gap:4px}
+.cd-pbtn{display:flex;gap:10px;align-items:center;width:100%;padding:9px 10px;border-radius:14px;text-align:left;transition:background .18s} .cd-pbtn:hover{background:var(--fill)}
+.cd-pbtn[aria-current=true]{background:var(--surface);box-shadow:var(--glow-card)} .cd-pbtn .cd-av{width:34px;height:34px;font-size:12px}
+.cd-pbtn span{min-width:0} .cd-pbtn b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cd-pbtn small{color:var(--ink-3);font-size:12.5px;display:block}
+.cd-person{background:var(--surface);border-radius:var(--r-panel);box-shadow:var(--glow-card);padding:24px 26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.cd-person header{display:flex;gap:14px;align-items:center} .cd-person header .cd-av{width:52px;height:52px;font-size:17px}
+.cd-person h2{margin:0;font-size:21px;letter-spacing:-.02em} .cd-person header small{color:var(--ink-3);font-size:13.5px}
+.cd-person .cd-label{margin-left:0} .cd-person .card.cd-row{box-shadow:none;border:1px solid var(--hair);background:var(--surface-2)}
+.cd-acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* The dock: five labelled places, one count, then New. */
+.dock{align-items:center;gap:2px;padding:7px;border-radius:26px;max-width:calc(100% - 24px);bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.dock button.tab{--s:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto;height:auto;min-width:66px;padding:8px 8px 6px;border-radius:19px;font-size:11px;color:var(--ink-3);background:none;box-shadow:none;transition:background .2s,color .2s,transform .2s var(--ease)}
+.dock button.tab svg{width:20px;height:20px}
+.dock button.tab:hover{color:var(--ink);transform:translateY(-2px)}
+.dock button.tab[aria-current=true]{background:var(--surface);color:var(--ink);box-shadow:var(--glow-card)} .dock button.tab[aria-current=true]::after{content:none}
+.dock .badge{top:3px;right:10px;min-width:17px;height:17px;border-radius:99px;background:var(--voice);color:#fff;font-size:10.5px;font-weight:600;padding:0 4px;display:grid;place-items:center;box-shadow:none}
+.dock .sep{width:1px;height:30px;align-self:center;margin:0 6px}
+.dock button.tab.add{min-width:54px;color:var(--ink-3)} .dock button.tab.add:hover{background:none}
+
+/* Ask Xaviour: the orb, bottom right, always present. */
+.cd-xav{position:fixed;right:max(22px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;align-items:center;gap:10px}
+.cd-xav .orb{width:54px;height:54px;border-radius:50%;display:block;transition:transform .25s var(--ease)} .cd-xav:hover .orb{transform:scale(1.06)}
+.cd-xav-tip{font-size:13px;font-weight:600;background:var(--surface);box-shadow:var(--glow-card);border-radius:99px;padding:6px 12px;opacity:0;transform:translateX(6px);transition:.2s var(--ease);pointer-events:none}
+.cd-xav:hover .cd-xav-tip,.cd-xav:focus-visible .cd-xav-tip{opacity:1;transform:none}
+.focused .cd-xav,.in-settings .cd-xav,.asking .cd-xav,.cd-popped .cd-xav{display:none}
+
+/* The pop-up: bright, two panes; the group's cards on the left, the selected one read on the right. */
+#calmPop[hidden]{display:none}
+.cd-scrim{position:fixed;inset:0;z-index:40;width:100%;background:rgba(232,238,248,.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);cursor:default}
+.cd-panel{position:fixed;z-index:41;left:50%;top:max(7vh,calc(env(safe-area-inset-top,0px) + 16px));transform:translateX(-50%);width:min(980px,calc(100% - 32px));height:min(660px,86vh);display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--surface);box-shadow:var(--glow-lift),0 30px 80px -24px rgba(14,30,70,.34);animation:swap .28s var(--ease)}
+.cd-phead{display:flex;align-items:flex-start;gap:12px;padding:22px 20px 12px 26px} .cd-phead>div{flex:1;min-width:0}
+.cd-phead small{color:var(--voice);font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:600} .cd-phead h2{margin:4px 0 0;font-size:26px;letter-spacing:-.025em}
+.cd-pbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.cd-tlines{padding:6px 14px 16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.cd-tline{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:var(--glow-card);transition:box-shadow .25s}
+.cd-tline:hover{box-shadow:var(--glow-lift)} .cd-tline[aria-current=true]{box-shadow:0 0 0 2px var(--voice),var(--glow-lift)}
+.cd-tline .cd-av{width:32px;height:32px;font-size:11.5px} .cd-tline div{min-width:0} .cd-tline b{display:block;font-size:13px;font-weight:600;color:var(--ink-3)} .cd-tline span:not(.cd-av){display:block;font-size:15px;line-height:1.45}
+.cd-tdetail{padding:6px 28px 20px 22px;overflow-y:auto;border-left:1px solid var(--hair);display:flex;flex-direction:column;gap:16px;min-width:0}
+.cd-tdetail h3{margin:0;font-size:21px;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
+.cd-insight{display:flex;flex-direction:column;gap:16px;max-width:62ch}
+.cd-insight h4{margin:0 0 3px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--voice);font-weight:600} .cd-insight p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.cd-tacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .cd-tacts .cd-quiet{background:var(--voice-soft);color:var(--voice);padding:10px 16px}
+.cd-pfoot{border-top:1px solid var(--hair);padding:12px 20px 14px} .cd-pfoot .cd-note{margin:0 6px}
+
+@media (max-width:900px){
+  .stage{padding:18px 16px 150px}
+  .cd-people{grid-template-columns:1fr} .cd-plist{flex-direction:row;overflow-x:auto;padding-bottom:4px} .cd-pbtn{width:auto;flex:none} .cd-pbtn small{display:none}
+  .cd-pbody{display:block;overflow-y:auto} .cd-tlines,.cd-tdetail{overflow:visible} .cd-tdetail{border-left:0;border-top:1px solid var(--hair);padding:18px 20px} .cd-pfoot{display:none}
+  .dock button.tab{min-width:0;flex:1 1 0;padding:8px 4px 6px} .dock{width:calc(100% - 20px)} .dock .sep{margin:0 2px}
+  .cd-xav{bottom:calc(96px + env(safe-area-inset-bottom,0px));right:14px} .cd-xav .orb{width:46px;height:46px} .cd-xav-tip{display:none}
+  .cd-who span{display:none}
+}
+.rm .card.cd-row:hover,.rm .dock button.tab:hover{transform:none}
+
+/* Focus consistency (13 Nov 2026): the task actions come first; the owner-only feedback row sits last, set apart and
+   quieter, so it never reads as the thing to do. "Or tell Xaviour what this is" labels an uncertain card's corrections.
+   Buttons wrap rather than squeeze when a card offers three in a row; the pressed one says "Saving…". */
+.respond .fb{margin-top:20px;padding-top:12px;border-top:1px solid var(--hair)}
+.respond .fb>span{font-size:12.5px;font-weight:500;color:var(--ink-3)}
+.respond .fb .secondary button{padding:7px 12px;font-size:13px;color:var(--ink-2)}
+.respond .tell-k{margin:16px 0 0;font-size:13px;color:var(--ink-3)}
+.respond .act>.secondary{flex-wrap:wrap} .respond .act>.secondary button{flex:1 1 150px}

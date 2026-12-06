@@ -1,0 +1,14 @@
+{
+  "name": "Otherco",
+  "region": "ap-southeast-4",
+  "resourceNamePattern": "\\botherco(?:[-_][a-z0-9-]+)?\\b",
+  "domainPattern": "\\bothercorp[-_][a-z0-9-]*\\b|othercorp-ops",
+  "domain": "othercorp-ops.example",
+  "exampleResourceName": "otherco-office-prod",
+  "exampleRoleName": "otherco-office-deploy",
+  "globalResourceIds": [
+    { "id": "EXAMPLEDIST001", "what": "CloudFront distribution of the co-tenant" },
+    { "id": "ZEXAMPLEZONE0000000001", "what": "Route 53 public hosted zone of the co-tenant" },
+    { "id": "00000000-aaaa-bbbb-cccc-000000000001", "what": "ACM certificate (us-east-1) of the co-tenant" }
+  ]
+}

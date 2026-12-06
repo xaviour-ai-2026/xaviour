@@ -1,0 +1,42 @@
+/** signals strings (Spanish). Shape is checked against ../en/signals.ts via Dict in ../es.ts. */
+export const signals = {
+  expiry: {
+    expired: "Caducado — desaparecerá en breve",
+    expiresIn: (mins: number) => `Caduca en ${mins} min`,
+    endsAt: (time: string) => `Termina a las ${time}`,
+  },
+  rail: {
+    hide: "Ocultar avisos en vivo",
+    show: "Mostrar avisos en vivo",
+    aria: "Elementos útiles en vivo",
+    liveNow: "En vivo",
+    showMore: (n: number) => (n === 1 ? "Mostrar 1 elemento más en vivo" : `Mostrar ${n} elementos más en vivo`),
+    showFewer: "Mostrar menos elementos en vivo",
+    urgency: { now: "ahora", soon: "pronto", calm: "próximamente" },
+  },
+  flyout: {
+    close: "Cerrar aviso",
+    noLocation: "La invitación no indica lugar",
+    sameTrip: "Mismo viaje:",
+    happeningNow: "En curso",
+    calendarIn: (mins: number) => `Calendario · en ${mins} min`,
+    noCode: "No se encontró ningún código en el original — abre el correo",
+    codeFailed: "No se pudo obtener el código — inténtalo de nuevo",
+    codeCopied: "Código copiado",
+    hide: "Ocultar",
+    reveal: "Mostrar",
+    hideCode: "Ocultar código",
+    revealCode: "Mostrar código",
+    copy: "Copiar",
+    copyCode: "Copiar código",
+    otpNote: "Oculto hasta que lo muestres o lo copies; se vuelve a ocultar a los 4 s; Xaviour nunca lo guarda.",
+  },
+  glance: {
+    loadFailed: "No se pudo cargar el original",
+    fetching: "Obteniendo el original…",
+    openOriginal: "Abrir original",
+    copyDetails: "Copiar detalles",
+    detailsCopied: "Detalles copiados",
+    onDemand: "Leído bajo demanda del original — Xaviour no lo guarda.",
+  },
+};

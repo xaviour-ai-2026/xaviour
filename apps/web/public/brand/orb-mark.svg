@@ -1,0 +1,20 @@
+<!-- The Xaviour orb as a still mark (25 Nov 2026): the same dark body and three bloom colours as the live Orbit
+     (lib/orbit/engine.ts), drawn once so it can stand in a header or be exported as a logo. For light backgrounds. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+<defs>
+<radialGradient id="o-halo" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#8c97ff" stop-opacity=".16"/><stop offset="1" stop-color="#8c97ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="o-body" cx=".42" cy=".34" r=".8"><stop offset="0" stop-color="#2a3350"/><stop offset=".55" stop-color="#151a2c"/><stop offset="1" stop-color="#0b0e1a"/></radialGradient>
+<radialGradient id="o-shine" cx=".38" cy=".26" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="o-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<clipPath id="o-clip"><circle cx="32" cy="32" r="21"/></clipPath>
+</defs>
+<circle cx="32" cy="32" r="31" fill="url(#o-halo)"/>
+<circle cx="32" cy="32" r="27.5" stroke="#9aa5ff" stroke-opacity=".7" stroke-width="1.1"/>
+<circle cx="32" cy="32" r="21" fill="url(#o-body)"/>
+<g clip-path="url(#o-clip)" filter="url(#o-blur)">
+  <circle cx="24.5" cy="39" r="7" fill="#9B6BFF" fill-opacity=".85"/>
+  <circle cx="37.5" cy="39.5" r="5.2" fill="#5B7CFF" fill-opacity=".9"/>
+  <circle cx="32.5" cy="26.5" r="4.6" fill="#64E8FF" fill-opacity=".85"/>
+</g>
+<circle cx="32" cy="32" r="21" fill="url(#o-shine)"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "app": "npx tsc -p . && node dist/bin/platform.js",
+  "context": {
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/aws-ecs:removeDefaultDesiredCount": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "strong",
+    "@aws-cdk/core:target-partitions": [
+      "aws"
+    ]
+  }
+}

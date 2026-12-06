@@ -1,0 +1,297 @@
+@import "tailwindcss";
+@import "@xaviour/core/tokens/tokens.css";
+
+@theme inline {
+  --color-page: var(--page);
+  --color-app: var(--app);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-blue: var(--blue);
+  --color-blue-dark: var(--blue-dark);
+  --color-blue-soft: var(--blue-soft);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --shadow-app: var(--shadow-app);
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --ease-spring: var(--spring);
+  --font-sans: var(--font-sans);
+}
+
+/* Base styles live in the base layer so Tailwind utilities keep priority. */
+@layer base {
+html,
+body {
+  height: 100%;
+}
+
+/* Full-bleed (Loop 3.3 contract amendment): the prototype's floating frame
+   and gradient backdrop were presentation-only. The app IS the page. */
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.014em;
+  background: var(--app);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Keyboard focus is always visible; pointer focus stays quiet. */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+}
+
+/* Film-grain overlay on the app frame (from the locked design). */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+}
+
+/* Signature motion. Horizontal handoff: forward = progress flows left,
+   back = parked to the right. */
+@keyframes card-out-fwd {
+  to {
+    opacity: 0;
+    transform: translateX(-6%) scale(0.98);
+  }
+}
+
+@keyframes card-in-fwd {
+  from {
+    opacity: 0;
+    transform: translateX(10%);
+  }
+}
+
+@keyframes card-out-back {
+  to {
+    opacity: 0;
+    transform: translateX(6%) scale(0.98);
+  }
+}
+
+@keyframes card-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-10%);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.976);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Space-entrance choreography (Loop 6.1): the arriving space composes itself.
+   Timeline (total < 600ms): eyebrow 0ms → hero masked reveal 50ms →
+   copy 160ms → session chip 200ms → cards 240/310/380ms. */
+.space-enter [data-se="eyebrow"] {
+  animation: se-rise 0.16s var(--spring) both;
+}
+.space-enter [data-se="hero"] {
+  animation: se-reveal 0.38s var(--spring) 0.05s both;
+}
+.space-enter [data-se="copy"] {
+  animation: se-rise 0.26s var(--spring) 0.16s both;
+}
+.space-enter [data-se="chip"] {
+  animation: se-rise 0.26s var(--spring) 0.2s both;
+}
+.space-enter [data-se="c1"] {
+  animation: se-rise 0.3s var(--spring) 0.24s both;
+}
+.space-enter [data-se="c2"] {
+  animation: se-rise 0.3s var(--spring) 0.31s both;
+}
+.space-enter [data-se="c3"] {
+  animation: se-rise 0.3s var(--spring) 0.38s both;
+}
+
+/* Full entrance (Loop 6.2): eyebrow beat → hero TYPES (JS-driven, no CSS
+   reveal) → copy/first card arrive in the typing's last ~200ms → cascade.
+   Total ~1.1-1.3s. Quick entrance (.space-enter) stays the 540ms 6.1 timeline. */
+.space-enter-full [data-se="eyebrow"] {
+  animation: se-rise 0.15s var(--spring) both;
+}
+.space-enter-full [data-se="copy"] {
+  animation: se-rise 0.3s var(--spring) 0.78s both;
+}
+.space-enter-full [data-se="chip"] {
+  animation: se-rise 0.3s var(--spring) 0.84s both;
+}
+.space-enter-full [data-se="c1"] {
+  animation: se-rise 0.34s var(--spring) 0.88s both;
+}
+.space-enter-full [data-se="c2"] {
+  animation: se-rise 0.34s var(--spring) 0.98s both;
+}
+.space-enter-full [data-se="c3"] {
+  animation: se-rise 0.34s var(--spring) 1.08s both;
+}
+
+.hero-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.82em;
+  margin-left: 2px;
+  vertical-align: baseline;
+  transform: translateY(0.08em);
+  background: currentColor;
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+/* Ask narrative canvas — values measured from the 7.3 prototype. */
+@keyframes word-focus {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes turn-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes think-pulse {
+  0%,
+  78%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0) scale(0.82);
+  }
+  38% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1);
+  }
+}
+
+.prose-narrative {
+  max-width: 900px;
+  font-size: clamp(22px, 2.05vw, 29px);
+  line-height: 1.52;
+  font-weight: 500;
+  letter-spacing: -0.037em;
+}
+
+@keyframes caret-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes se-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes se-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 -2% 0 0);
+  }
+}
+
+@keyframes ping-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* html.force-motion is a dev-only QA escape hatch (?motion=force) for
+   machines with OS reduced-motion enabled. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force-motion) *,
+  html:not(.force-motion) *:before,
+  html:not(.force-motion) *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

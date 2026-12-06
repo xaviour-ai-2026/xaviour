@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+<defs>
+<linearGradient id="l-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232c3d"/><stop offset="1" stop-color="#141b28"/></linearGradient>
+<linearGradient id="l-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e131d"/><stop offset="1" stop-color="#1a2130"/></linearGradient>
+<linearGradient id="l-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0e131d"/><stop offset="1" stop-color="#1a2130"/></linearGradient>
+<linearGradient id="l-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171e2b"/><stop offset="1" stop-color="#0b1018"/></linearGradient>
+<radialGradient id="l-beam" cx="0.5" cy="0.5953125" r="0.55">
+  <stop offset="0" stop-color="#dcecff"/><stop offset="0.10" stop-color="#66a8ff"/>
+  <stop offset="0.38" stop-color="#1f6ff5"/><stop offset="1" stop-color="#0c46bd"/>
+</radialGradient>
+<radialGradient id="l-core" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
+  <stop offset="0.22" stop-color="#cfe4ff" stop-opacity=".5"/>
+  <stop offset="1" stop-color="#4f9dff" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="l-sil"><path d="M13.88 5.61 Q16 4.1 18.12 5.61 L26.83 11.79 Q28.95 13.3 28.95 15.9 L28.95 25.3 Q28.95 27.9 26.35 27.9 L5.65 27.9 Q3.05 27.9 3.05 25.3 L3.05 15.9 Q3.05 13.3 5.17 11.79 Z"/></clipPath>
+<mask id="l-cut"><rect width="32" height="32" fill="#fff"/>
+  <path d="M16 19.05 L-3.42 10.43 M16 19.05 L35.42 10.43 M16 19.05 L-3.42 32.32 M16 19.05 L35.42 32.32" stroke="#000" stroke-width="2.05" stroke-linecap="round"/></mask>
+</defs><g clip-path="url(#l-sil)">
+  <rect width="32" height="32" fill="#111827"/>
+  <rect class="xv-beam" width="32" height="32" fill="url(#l-beam)"/>
+  <g mask="url(#l-cut)">
+    <path d="M16 4.1 L3.05 13.3 L16 19.05 L28.95 13.3 Z" fill="url(#l-t)"/>
+    <path d="M3.05 13.3 L16 19.05 L3.05 27.9 Z" fill="url(#l-l)"/>
+    <path d="M28.95 13.3 L16 19.05 L28.95 27.9 Z" fill="url(#l-r)"/>
+    <path d="M3.05 27.9 L16 19.05 L28.95 27.9 Z" fill="url(#l-b)"/>
+    <path d="M3.05 13.3 L16 19.05 L28.95 13.3" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="0.56" stroke-linejoin="round"/>
+  </g>
+</g>
+<circle class="xv-core" cx="16" cy="19.05" r="4.4" fill="url(#l-core)"/>
+<path d="M13.88 5.61 Q16 4.1 18.12 5.61 L26.83 11.79 Q28.95 13.3 28.95 15.9 L28.95 25.3 Q28.95 27.9 26.35 27.9 L5.65 27.9 Q3.05 27.9 3.05 25.3 L3.05 15.9 Q3.05 13.3 5.17 11.79 Z" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="0.7"/>
+</svg>

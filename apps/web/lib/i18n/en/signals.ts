@@ -1,0 +1,42 @@
+/** signals strings (English): the Live Now rail, per-signal flyout and Quick Glance. */
+export const signals = {
+  expiry: {
+    expired: "Expired — disappearing",
+    expiresIn: (mins: number) => `Expires in ${mins} min`,
+    endsAt: (time: string) => `Ends ${time}`,
+  },
+  rail: {
+    hide: "Hide live signals",
+    show: "Show live signals",
+    aria: "Live useful items",
+    liveNow: "Live now",
+    showMore: (n: number) => `Show ${n} more live items`,
+    showFewer: "Show fewer live items",
+    urgency: { now: "now", soon: "soon", calm: "upcoming" },
+  },
+  flyout: {
+    close: "Close signal",
+    noLocation: "No location on the invite",
+    sameTrip: "Same trip:",
+    happeningNow: "Happening now",
+    calendarIn: (mins: number) => `Calendar · in ${mins} min`,
+    noCode: "No code found in the original — open the mail",
+    codeFailed: "Couldn't fetch the code — try again",
+    codeCopied: "Code copied",
+    hide: "Hide",
+    reveal: "Reveal",
+    hideCode: "Hide code",
+    revealCode: "Reveal code",
+    copy: "Copy",
+    copyCode: "Copy code",
+    otpNote: "Masked until you reveal or copy it; hides again after 4s; never stored by Xaviour.",
+  },
+  glance: {
+    loadFailed: "Could not load the original",
+    fetching: "Fetching the original…",
+    openOriginal: "Open original",
+    copyDetails: "Copy details",
+    detailsCopied: "Details copied",
+    onDemand: "Read on demand from the original — not stored by Xaviour.",
+  },
+};

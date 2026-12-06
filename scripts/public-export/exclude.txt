@@ -1,0 +1,51 @@
+# Paths that never leave the private repository (one git pathspec per line). Internal state, operations records,
+# audits and design scratch: they hold user ids, secret names, beta numbers and mailbox statistics.
+HANDOVER.md
+AUDIT-CONNECTED-ACCOUNT.md
+PHASE-1-COMPLETE.md
+deploy-polish.sh
+.claude
+security
+docs/ops
+docs/audits
+docs/security/casa-readiness
+docs/pitch
+docs/funding
+docs/video
+prototypes
+design-reference
+site/xavctl
+scripts/public-export/deny.txt
+# Screenshots and design boards: excluded permanently, owner's decision 6 Dec 2026.
+docs/design
+vnext/docs/screens
+# The owner's deploy inputs (real account, network and load-balancer ids). Public twin: platform/deploy-env.example.sh
+platform/deploy-env.sh
+# The co-tenant workload's identity for the platform guardrails. Public twin: platform/config/cotenant.example.json
+platform/config/cotenant.private.json
+# The owner's local 1Password layout (vault and item names). Public twin: apps/web/.env.example
+apps/web/.env.op
+# The company's marketing site and waitlist server: founder name, contact mailbox, registered office.
+site
+# Internal legal drafts and the private repository's code owners.
+docs/legal
+.github/CODEOWNERS
+# One-off operational scripts and records (owner tooling, account baselines, run logs, mailbox statistics).
+apps/web/docs/security/phase4b-account-baseline.md
+apps/web/scripts/ask-uat-brief.sh
+apps/web/scripts/change-impact-probe.ts
+apps/web/scripts/order-probe.ts
+apps/web/scripts/gmail-evidence.ts
+apps/web/scripts/review-seed.mjs
+apps/web/scripts/seed-test-account.ts
+apps/web/scripts/tts-bench.ts
+apps/web/scripts/v4-mobile-check.mjs
+apps/web/scripts/vnext-feedback-report.ts
+vnext/docs/PHASE-*
+vnext/docs/CONVERGENCE-PLAN-2026-10-06.md
+vnext/docs/*-CONVERGENCE-HYPOTHESIS.md
+vnext/tools/audit-dataset-local.ts
+vnext/tools/backfill-state-local.ts
+vnext/tools/label-eval.mjs
+vnext/tools/brief-audit.mjs
+vnext/tools/bench-adjudicate.ts

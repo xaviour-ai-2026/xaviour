@@ -1,0 +1,101 @@
+/*
+  Brief page, Focus / one Waiting thread / new message (brief-focus.js): only what brief.css (the v12 sheet) lacks.
+  The v12 classes themselves (.wide .frow .fgrid .rail .story .cal .draft #draft .env .tones .offer .mail) live in brief.css.
+*/
+/* The top row: ‹ Brief | ‹ dots › | Not relevant · Not now. On a phone the dots take their own line. */
+.frow.ff { flex-wrap: wrap; row-gap: 8px; }
+.frow .fmid { display: flex; align-items: center; gap: 6px; }
+.soft.flip { min-width: 36px; padding: 0 8px; font-size: 20px; line-height: 1; } .soft.flip:disabled { opacity: .3; cursor: default; }
+.fmid .count { color: var(--ink2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* Both columns may shrink below their content (a long sender domain or a wide email never pushes the page sideways). */
+.fgrid > *, .fleft, .rail { min-width: 0; }
+.fleft .fact { overflow-wrap: break-word; }
+.subj { color: var(--ink2); font-size: 15px; padding-top: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* While an action is posting (or a draft is saving) its buttons are disabled; they read as such, not as a dead tap. */
+.fleft .go .primary:disabled, .fleft .go .pill:disabled, .frow .soft:disabled { opacity: .55; cursor: default; }
+
+/* The draft while Xaviour is still writing or rewriting it. */
+#draft.busy { color: var(--ink2); font-style: italic; }
+.draft .env .chipwho { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The email inside the rail: never wider than the rail; while it is open the rail scrolls with the page
+   (a sticky rail taller than the window would hide its end behind the dock). */
+.rail.reading { position: static; }
+.rail .mail { white-space: normal; padding: 12px; overflow: hidden; }
+.rail .mail > b { overflow-wrap: anywhere; }
+.rail .mail .msub { display: block; color: var(--ink); font-weight: 600; padding-bottom: 8px; overflow-wrap: anywhere; }
+.rail .mail .txt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.55; color: var(--ink); }
+.rail .mail .txt a { color: var(--accent); text-decoration: none; }
+.rail .mail-frame { display: block; width: 100%; max-width: 100%; min-height: 200px; border: 0; border-radius: 10px; background: #fff; }
+.rail .calfoot .inline { font-size: 13px; }
+
+@media (max-width: 560px) {
+  .frow.ff .fmid { order: 3; width: 100%; justify-content: center; }
+  .frow.ff > span:last-child .soft { padding: 0 10px; font-size: 13px; }
+  .draft { padding: 18px 18px 20px; }
+  .fleft .go .primary { padding: 0 22px; font-size: 16px; }
+}
+/* A clash in the day grid: the two blocks share the row, left and right, so neither label is hidden. */
+.cal div.half.l { right: calc(50% - 30px + 4px); } .cal div.half.r { left: calc(50% + 30px); }
+.cal div.allday { left: 12px; right: 12px; } /* a date-only due day: a bar across the top of the grid */
+
+/* Release 107: the card's Insight reads as the point of the card: larger, full ink (the Brief's own line stays grey). */
+.know.insight { color: var(--ink); font-size: clamp(21px, 2.1vw, 24px); line-height: 1.5; }
+.confirm { margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: var(--fill); color: var(--ink2); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.mailline { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.inline.strong { color: var(--ink); font-weight: 600; }
+
+/* ── The email reader (brief-reader.js), release 108 ──
+   One bordered card that always fits between the top bar and the dock: its header (‹ Back, sender, date, Clean text /
+   Original HTML) and its footer (Reply, Forward in Gmail, Done) stay put, and only the email scrolls, inside the card.
+   While it is open the page itself does not scroll, so nothing can run behind the dock. */
+#view:has(.bookpage) { overflow: hidden; display: flex; flex-direction: column; padding-top: 18px; padding-bottom: 14px; }
+#view:has(.bookpage)::after { display: none; }
+#view:has(.bookpage) > section { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#view:has(.bookpage) .frow { flex: none; padding-bottom: 14px; }
+#view:has(.bookpage) .fgrid { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.bookpage { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; animation: pageopen .4s var(--ease) both; transform-origin: 50% 0; }
+@keyframes pageopen { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: none; } }
+.reader { flex: 0 1 auto; min-height: 0; width: min(760px, 100%); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--hair); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+.rhead { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 8px; border-bottom: 1px solid var(--hair); }
+.rhead .rback { flex: none; color: var(--ink); }
+.rwho { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.rwho b, .rwho small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rwho b { font-weight: 600; font-size: 15px; } .rwho small { color: var(--ink2); font-size: 12.5px; }
+.rseg { flex: none; } .rseg button { min-height: 30px; padding: 0 12px; } .rseg i, .rfoot .pill i { font-style: normal; }
+.rbody { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(20px, 3.4vw, 34px) clamp(20px, 4.4vw, 48px) clamp(18px, 3vw, 28px); outline: 0; scrollbar-width: thin; }
+.rbody:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-soft); }
+.rsubj { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; overflow-wrap: anywhere; padding-bottom: 16px; }
+.rbody .txt { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--serif); font-size: 17.5px; line-height: 1.7; color: var(--ink); max-width: 66ch; }
+.rbody .txt a, .rbody .lnk { color: var(--accent); text-decoration: none; font-family: var(--sans); font-size: 15px; white-space: nowrap; }
+.rbody .mail-frame { display: block; width: 100%; max-width: 100%; min-height: 120px; border: 0; border-radius: 10px; background: #fff; }
+.rbody .calfoot { padding: 6px 0; }
+.rnote { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--hair); color: var(--ink2); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; } .rnote .inline { font-size: 13px; }
+.rfoot { flex: none; padding: 12px 16px; border-top: 1px solid var(--hair); background: color-mix(in srgb, var(--card) 92%, var(--paper)); }
+.rfoot .go { padding-top: 0; gap: 8px; flex-wrap: nowrap; } .rfoot .go > * { flex: none; white-space: nowrap; }
+.rfoot .primary { min-height: 44px; padding: 0 22px; font-size: 15px; } .rfoot .pill { min-height: 44px; display: inline-flex; align-items: center; gap: .3em; } .rfoot .pill:disabled { opacity: .6; cursor: default; }
+.rwhy { color: var(--ink2); font-size: 13px; line-height: 1.5; padding: 0 2px 10px; }
+/* A reply the owner writes from nothing: the empty draft says what to do. */
+#draft[contenteditable="true"]:empty::before { content: attr(data-ph); color: var(--ink2); }
+@media (max-width: 720px) {
+  #view:has(.bookpage) { padding: 10px 12px 8px; } #view:has(.bookpage) .frow { padding-bottom: 8px; }
+  .reader { border-radius: 18px; } .rseg i, .rfoot .pill i { display: none; } .rseg button { padding: 0 10px; }
+  .rfoot .pill:disabled { display: none; }   /* the line above the buttons already says why there is no Reply */
+  .rbody .txt { font-size: 16.5px; } .rfoot { padding: 10px 12px; } .rfoot .primary { padding: 0 18px; } .rfoot .primary kbd { display: none; }
+}
+/* A very short window (a phone on its side): the page scrolls again rather than squeezing the email to nothing. */
+@media (max-height: 520px) {
+  #view:has(.bookpage) { display: block; overflow-y: auto; } #view:has(.bookpage) > section, #view:has(.bookpage) .fgrid, .bookpage { display: block; }
+  .reader { margin: 0 auto; } .rbody { overflow: visible; }
+}
+/* The hour grid's labels (release 108): a long title ends in "…" inside the block's padding; its time always shows. */
+.cal div { display: flex; align-items: baseline; gap: 6px; } .cal div b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal div i { flex: none; font-style: normal; } .cal div em { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-style: normal; }
+/* The reply's To and Re lines stay on one line each on a phone: a long address or subject shortens with "…". */
+.draft .envrow { flex-wrap: nowrap; } .draft .envrow > span:first-child { flex: none; }
+.draft .envrow .chipwho { flex: 0 1 auto; min-width: 0; } .draft .envrow b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* When the reply opens, its send row is scrolled clear of the dock (brief-focus.js focusDraft). */
+.fleft .go { scroll-margin-bottom: 40px; } .fleft .draft { scroll-margin-top: 20px; }
+/* Several recipients (a new message) still wrap onto more lines. */
+.draft .envrow:has(.chipwho + .chipwho) { flex-wrap: wrap; }

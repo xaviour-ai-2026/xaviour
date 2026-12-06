@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Xaviour — Your communication, already handled.</title>
+<meta name="description" content="Xaviour reads what arrived, reduces the noise, remembers what matters, watches what's owed and prepares the next move. You open decisions — not an inbox." />
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- Every person, company, message, booking, value and date on this page is fictional demo data. -->
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <span class="mark">✦</span>
+    <span><strong>Xaviour</strong><span>Decisions, not email</span></span>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#stage">How it works</a>
+    <a href="#trust">Privacy</a>
+    <a class="cta" href="#early-access">Early access</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- 1 · HERO — hundreds arrive, a handful need you -->
+  <section class="scene-dark hero" id="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker k-dark reveal">How many hours do you want back from email?</p>
+        <h1 id="hero-title" aria-label="Your communication, already handled."></h1>
+        <p class="lede lede-dark reveal">Come home from a week away to <strong>four decisions</strong>,
+          not three hundred unread. Xaviour reads everything, reduces it to what needs you,
+          watches what's owed and prepares the next move.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-light" href="#early-access">Join Early Access</a>
+          <a class="btn btn-outline" href="#stage">Watch it work ↓</a>
+        </div>
+        <p class="hero-sub reveal">Nothing sends, files or changes without your confirmation.</p>
+      </div>
+      <div class="hero-visual reveal" id="hero-visual" aria-label="Demo: 286 messages arrived, 4 need you, about 47 minutes given back">
+        <div class="flow-rain" id="flow-rain" aria-hidden="true"></div>
+        <div class="flow-orb" aria-hidden="true"><span>✦</span></div>
+        <div class="flow-out" id="flow-out" aria-hidden="true"></div>
+        <div class="flow-stats">
+          <div class="fstat"><strong id="fs-arrived">0</strong><span>arrived while you were away</span></div>
+          <div class="fstat fs-accent"><strong id="fs-need">0</strong><span>need you</span></div>
+          <div class="fstat fs-time"><strong id="fs-time">~0 min</strong><span>given back</span></div>
+          <span class="fs-demo">demo figures — your mailbox will differ</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-fade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · THE PRODUCT STAGE — one surface, five spaces -->
+  <section id="stage" class="scene-light">
+    <div class="wrap">
+      <div class="stage-head reveal">
+        <p class="kicker">One calm surface, five spaces</p>
+        <h2>This is the whole product.</h2>
+        <p class="lede" style="margin-inline:auto">Not a mockup — the real interface, with fictional
+          mail. Swipe the deck, open a decision, switch spaces.</p>
+      </div>
+      <div class="stage reveal">
+        <nav class="space-nav" id="space-nav" aria-label="Spaces">
+          <span class="space-pill" id="space-pill" aria-hidden="true"></span>
+          <button class="on" data-space="today">Today<b class="badge">3</b></button>
+          <button data-space="review">Review<b class="badge badge-amber">1</b></button>
+          <button data-space="waiting">Waiting</button>
+          <button data-space="people">People</button>
+          <button data-space="tidy">Tidy</button>
+        </nav>
+
+        <!-- TODAY: the real deck (spring physics, peeks, Focus) -->
+        <div class="space" id="space-today">
+          <p class="space-lede"><strong id="deck-left">3 decisions</strong> · everything else already placed · <span class="mut">~2 min to clear</span></p>
+          <div class="deck" id="deck" aria-roledescription="carousel" aria-label="Today's decisions"></div>
+          <div class="deck-dots" id="deck-dots" aria-hidden="true"></div>
+          <p class="stage-hint">Drag the cards · click a card for the full Brief, Thread and Original · nothing sends without you</p>
+        </div>
+
+        <!-- REVIEW: teach in seconds -->
+        <div class="space" id="space-review" hidden>
+          <p class="space-lede">Only what Xaviour genuinely can't place — <span class="mut">one quick decision, learning is a separate explicit step</span></p>
+          <article class="rev-card">
+            <span class="rev-kicker">Xaviour thinks: genuine ambiguity</span>
+            <h3>Xaviour can't tell what this from Brightloop is for.</h3>
+            <p class="rev-meta">Brightloop · “Your workspace invite is ready” · 4 days ago · no-reply@brightloop.example</p>
+            <p class="rev-why">It looks like an automated service, but I don't know whether you want to
+              see messages like this. Purpose unclear — so it stops here instead of being handled.</p>
+            <div class="rev-actions">
+              <button class="chip chip-dark" data-rev>Keep these</button>
+              <button class="chip chip-light" data-rev>Not useful</button>
+              <button class="chip chip-light" data-rev>Not sure yet</button>
+            </div>
+            <p class="rev-foot" id="rev-foot">Answering resolves this one card. A durable rule is only ever learned from a second, explicit confirmation.</p>
+          </article>
+        </div>
+
+        <!-- WAITING: commitments in both directions -->
+        <div class="space" id="space-waiting" hidden>
+          <p class="space-lede">Commitments, watched in both directions — <span class="mut">it interrupts only when the next move becomes yours</span></p>
+          <article class="wait-card" id="wait-card">
+            <div class="wait-col">
+              <span class="wait-tag">Someone owes you</span>
+              <div class="wait-step live"><div class="rail"><span class="node"></span><span class="bar"></span></div>
+                <div><strong>Halden &amp; Reyes — contract review</strong><span>They said “by end of week” · day 4 · watching quietly</span></div></div>
+              <div class="wait-step"><div class="rail"><span class="node"></span><span class="bar"></span></div>
+                <div><strong>Nordwind — corrected itinerary</strong><span>Promised after the fare fix · arrived, resolved itself ✓</span></div></div>
+              <div class="wait-nudge">Drafted, held: “Hi Marcus — just checking in on the contract review you mentioned for this week. Any update?”</div>
+            </div>
+            <div class="wait-col">
+              <span class="wait-tag wait-tag2">You owe someone</span>
+              <div class="wait-step"><div class="rail"><span class="node"></span><span class="bar"></span></div>
+                <div><strong>Site survey → Priya, by Friday</strong><span>Returns Thursday evening so the promise is easy to keep</span></div></div>
+              <div class="wait-step"><div class="rail"><span class="node"></span><span class="bar"></span></div>
+                <div><strong>Gym price change · relevant 1 Oct</strong><span>Parked — comes back the week the new rate starts</span></div></div>
+              <p class="wait-foot">Nothing sends without you. Any reply from them resets the clock.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- PEOPLE: relationships, not folders -->
+        <div class="space" id="space-people" hidden>
+          <p class="space-lede">Relationships, not folders — <span class="mut">derived from your own mail history, editable, never guessed from elsewhere</span></p>
+          <article class="person-card">
+            <header>
+              <span class="avatar-round">MC</span>
+              <div><strong>Maya Chen</strong><span>Person · 48 messages · frequent correspondent</span></div>
+              <span class="p-chip">Cooling off — worth a nudge</span>
+            </header>
+            <dl class="p-facts">
+              <div><dt>Recent</dt><dd>“Re: Studio lease paperwork”</dd></div>
+              <div><dt>Context</dt><dd>Architect · studio project</dd></div>
+              <div><dt>Commitments</dt><dd>She owes the revised plans (day 6)</dd></div>
+              <div><dt>Cadence</dt><dd>Weekly · you reply in 5 threads</dd></div>
+            </dl>
+            <div class="p-actions">
+              <button class="chip chip-light chip-sm">Summarize our history</button>
+              <button class="chip chip-light chip-sm">What am I waiting on?</button>
+              <button class="chip chip-light chip-sm">Find a message</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- TIDY: reversible housekeeping -->
+        <div class="space" id="space-tidy" hidden>
+          <p class="space-lede">The quiet housekeeping — <span class="mut">labels, never deletions; every batch is one tap from undone</span></p>
+          <div class="tidy-rows">
+            <div class="tidy-row"><span class="glyph">🧹</span><div><strong>Safe noise</strong><span>Promotions, newsletters, expired codes — archived under one label</span></div><span class="pill pill-green">Reversible</span></div>
+            <div class="tidy-row"><span class="glyph">🗂</span><div><strong>Records</strong><span>Receipts, bookings, statements — kept searchable, never deleted</span></div><span class="pill pill-blue">Kept</span></div>
+            <div class="tidy-row"><span class="glyph">🛡</span><div><strong>Protected</strong><span>Money, security, identity, health, your own conversations — never touched</span></div><span class="pill pill-amber">Untouched</span></div>
+            <div class="tidy-row"><span class="glyph">🤔</span><div><strong>Needs judgment</strong><span>Anything uncertain stops in Review and waits for you</span></div><span class="pill pill-violet">Yours</span></div>
+          </div>
+          <div class="tidy-undo"><span>Tidied safe noise · 37 messages · this morning</span><button class="chip chip-light chip-sm" id="tidy-undo-btn">Undo</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · ASK XAVIOUR — memory, not a chatbot -->
+  <section class="scene-light">
+    <div class="wrap">
+      <div class="stage-head reveal">
+        <p class="kicker">Ask Xaviour · ⌘K</p>
+        <h2>An assistant with memory.<br />Not a chatbot.</h2>
+      </div>
+      <div class="ask-frame reveal" id="ask-frame">
+        <div class="ask-q"><span class="you">You</span>
+          <span class="typed" id="ask-typed"><span class="caret" id="ask-caret"></span></span></div>
+        <div class="ask-a ask-hidden" id="ask-answer">
+          <p class="lead">Found it — Casa Lumbre, Friday 26 September, 21:00.</p>
+          <p class="prose">Booked on 12 August for two, under your name. It's a ten-minute walk from
+            your hotel, and your flight lands at 18:40 that evening — comfortable.</p>
+          <div class="resv asm" id="resv-card">
+            <header><span class="k">Reservation · from their confirmation email</span><span class="ok">✓ CL-2947</span></header>
+            <h3>Casa Lumbre — table for 2</h3>
+            <div class="resv-rows">
+              <div><span>When</span><strong>Fri 26 Sep · 21:00</strong></div>
+              <div><span>Where</span><strong>Calle de las Huertas 14, Madrid</strong></div>
+              <div><span>Context</span><strong>Anniversary dinner · booked 12 Aug</strong></div>
+            </div>
+          </div>
+          <div class="ask-actions asm">
+            <span class="note">Found in your own mail · nothing sends</span>
+            <button class="chip chip-dark">Open the confirmation</button>
+            <button class="chip chip-light">Tell me more</button>
+          </div>
+        </div>
+        <div class="ask-q ask-q2 ask-hidden" id="ask-q2"><span class="you">You</span>
+          <span class="typed" id="ask-typed2"></span></div>
+        <div class="ask-a ask-hidden" id="ask-answer2">
+          <p class="lead lead-sm">Yes — the terrace is requested, weather permitting.</p>
+          <p class="prose">Their confirmation says: <em>“We've noted your terrace preference — outdoor
+            tables are released on the evening depending on weather. Mention it when you arrive.”</em>
+            I'd mention it at the door.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · LIVE NOW — the one detail you need, in seconds -->
+  <section class="scene-light">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="kicker">Live now</p>
+        <h2>The detail you need, in seconds.</h2>
+        <p class="lede">Codes, gates, deliveries — transient details surface on a small edge rail the
+          moment they matter, and retire themselves when the moment passes. Usually it's one or two
+          things. Often it's nothing, and the rail simply isn't there.</p>
+        <p class="time-chip reveal">Found for you — not searched for</p>
+      </div>
+      <div class="live-demo reveal" id="live-demo">
+        <div class="live-rail" aria-label="Live now rail (demo)">
+          <span class="rail-label">Live now</span>
+          <button class="rail-icon on" id="rail-otp" aria-label="Security code">⌗<i class="rail-dot"></i></button>
+          <button class="rail-icon" id="rail-flight" aria-label="Flight">✈</button>
+        </div>
+        <article class="glance" id="glance">
+          <div class="glance-head"><span class="k" id="glance-kind">Security code · Vaultree</span><span class="live-when" id="otp-when">expires in 0:45</span></div>
+          <div class="glance-body" id="glance-otp">
+            <div class="otp-row"><strong class="otp" id="otp-code">481 220</strong>
+              <button class="chip chip-light chip-sm" id="otp-copy">Copy code</button></div>
+            <div class="otp-life" aria-hidden="true"><i id="otp-bar"></i></div>
+          </div>
+          <div class="glance-body" id="glance-flight" hidden>
+            <div class="g-facts">
+              <div><span>Gate</span><strong>B42 · changed</strong></div>
+              <div><span>Boarding</span><strong>18:05</strong></div>
+              <div><span>Seat</span><strong>14A</strong></div>
+              <div><span>Flight</span><strong>NW 214 → Madrid</strong></div>
+            </div>
+          </div>
+          <p class="glance-foot" id="glance-foot">Read on demand from the original — not stored by Xaviour.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · TRUST -->
+  <section id="trust" class="scene-light">
+    <div class="wrap" style="text-align:center">
+      <p class="kicker reveal">Built on restraint</p>
+      <h2 class="reveal">Calm, because you stay in control.</h2>
+      <div class="trust-grid reveal">
+        <div class="trust"><span class="glyph">✓</span><strong>You confirm every action</strong><p>Xaviour proposes; you decide. It cannot send, pay, delete or commit on its own.</p></div>
+        <div class="trust"><span class="glyph">↶</span><strong>Everything is reversible</strong><p>Clean-ups are labels, not deletions — every batch has one-tap undo and an audit trail.</p></div>
+        <div class="trust"><span class="glyph">◎</span><strong>Privacy-conscious AI</strong><p>Names and details become tokens before any AI reads a word. Most decisions never touch AI at all.</p></div>
+        <div class="trust"><span class="glyph">▦</span><strong>Shows its evidence</strong><p>Every recommendation explains itself — what arrived, what changed, why it thinks so.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · FOUNDING COHORT -->
+  <section id="early-access" class="scene-dark scene-close">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="close-glow" aria-hidden="true"></div>
+    <div class="wrap" style="text-align:center">
+      <p class="kicker k-dark reveal">Founding cohort · 30 seats</p>
+      <h2 class="h-dark reveal">The first 30 people<br />shape what this becomes.</h2>
+      <p class="lede lede-dark reveal" style="margin-inline:auto">This isn't a mailing list. Founding
+        members get Xaviour on their real mailbox while it's still being shaped around them.</p>
+      <ul class="cohort-perks reveal">
+        <li><b>3 months free</b><span>no card, leave anytime</span></li>
+        <li><b>A direct line to the founder</b><span>your feedback lands the same week</span></li>
+        <li><b>Your workflows steer the roadmap</b><span>built around real mailboxes, not personas</span></li>
+      </ul>
+      <div class="cta-card reveal">
+        <form class="waitlist" id="waitlist-form" novalidate>
+          <div class="row">
+            <div class="field"><label for="wl-email">Email *</label>
+              <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" /></div>
+            <div class="field"><label for="wl-name">First name</label>
+              <input id="wl-name" name="name" type="text" autocomplete="given-name" placeholder="Optional" /></div>
+          </div>
+          <div class="field"><label for="wl-pain">What takes most of your time in email?</label>
+            <input id="wl-pain" name="pain" type="text" placeholder="Optional — one line is plenty" /></div>
+          <p class="form-error" id="wl-error" role="alert"></p>
+          <button class="btn btn-light" type="submit" style="justify-content:center;width:100%">Request a founding seat</button>
+          <p class="form-note">First 30 only · no credit card · we reply personally</p>
+        </form>
+        <div class="joined" id="wl-joined">
+          <span class="tick">✓</span>
+          <h3 id="joined-title">You're on the list.</h3>
+          <p id="joined-sub">We'll be in touch personally when your seat opens.</p>
+        </div>
+      </div>
+      <p class="hero-sub reveal" style="margin-top:26px">Every person, company and message on this page is fictional demo data.</p>
+    </div>
+  </section>
+</main>
+
+<!-- FOCUS modal (Today → More): Brief · Thread · Draft · Original -->
+<div class="focus" id="focus" hidden role="dialog" aria-modal="true" aria-label="Focus">
+  <div class="focus-back" id="focus-back"></div>
+  <div class="focus-card">
+    <div class="focus-head">
+      <span class="avatar-round">CD</span>
+      <div class="fh-who"><b>Cedar Dental</b><span>Billing · double charge · Tue 14:02</span></div>
+      <button class="focus-x" id="focus-x" aria-label="Close">✕</button>
+    </div>
+    <div class="focus-tabs" role="tablist" id="focus-tabs">
+      <button class="on" data-ftab="brief" role="tab">Brief</button>
+      <button data-ftab="thread" role="tab">Thread</button>
+      <button data-ftab="draft" role="tab">Draft</button>
+      <button data-ftab="original" role="tab">Original</button>
+    </div>
+    <div class="focus-body">
+      <div data-fpane="brief">
+        <p class="f-lead">Cedar Dental agree invoice 2213 was charged twice. They need the card ending
+          to refund €85 — one line closes this out.</p>
+        <p class="f-rec"><b>Xaviour recommends:</b> Reply with the card ending — the draft is ready.</p>
+        <dl class="f-facts">
+          <div><dt>Invoice</dt><dd>2213 · €85 duplicate</dd></div>
+          <div><dt>Their position</dt><dd>Agreed, refund pending your reply</dd></div>
+          <div><dt>Started</dt><dd>You flagged it 3 days ago</dd></div>
+          <div><dt>Messages</dt><dd>3 in this conversation</dd></div>
+        </dl>
+      </div>
+      <div data-fpane="thread" hidden>
+        <div class="f-msg"><time>Mon</time><div><b>You</b><p>Hi — invoice 2213 seems to charge the cleaning twice. Could you check?</p></div></div>
+        <div class="f-msg"><time>Mon</time><div><b>Cedar Dental</b><p>Thanks for flagging — we're checking with billing and will come back to you.</p></div></div>
+        <div class="f-msg on"><time>Tue</time><div><b>Cedar Dental</b><p>You're right — it was duplicated. Which card ending should we refund the €85 to?</p></div></div>
+      </div>
+      <div data-fpane="draft" hidden>
+        <p class="f-draft" id="f-draft"></p>
+        <div class="f-draft-foot">
+          <button class="chip chip-dark chip-sm" disabled title="Sending is not available — Xaviour never sends without an explicit, confirmed path.">Send reply</button>
+          <span>Not available — Xaviour never sends without an explicit, confirmed path. Edit freely; it stays a draft.</span>
+        </div>
+      </div>
+      <div data-fpane="original" hidden>
+        <dl class="f-facts f-orig">
+          <div><dt>From</dt><dd>billing@cedardental.example</dd></div>
+          <div><dt>To</dt><dd>you@example.com</dd></div>
+          <div><dt>Subject</dt><dd>Re: Invoice 2213 — duplicate charge</dd></div>
+        </dl>
+        <pre class="f-pre">Hi,
+
+You're right — invoice 2213 included the cleaning twice. Apologies for that.
+
+Which card ending should we refund the €85 to? Once you confirm, it's
+processed within 3 working days and we'll send a corrected invoice.
+
+Cedar Dental Billing</pre>
+      </div>
+    </div>
+    <div class="focus-foot">
+      <button class="chip chip-dark">Review draft</button>
+      <button class="chip chip-light">Decide later</button>
+      <span class="f-note">Nothing sends without you · every action is reversible</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Xaviour · a Communication OS by Xaviour AI Limited · <a href="#trust">Privacy principles</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

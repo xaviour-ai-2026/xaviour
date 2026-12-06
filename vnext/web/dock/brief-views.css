@@ -1,0 +1,97 @@
+/* Xaviour Brief, release 100 (C2): the few rules brief-views.js needs that brief.css (v12) lacks. */
+/* A person's conversations sit below their pace, as v12's person page (it set this padding inline). */
+.story.pstory { padding-top: 26px; }
+/* An open conversation in a person's story opens its card. */
+/* The clickable part is a button inside the list item (release 111), so the list stays a list for a screen reader. */
+.story li .tap { cursor: pointer; border-radius: 6px; } .story li .tap:hover, .story li .tap:focus-visible { color: var(--accent); outline: none; }
+/* Tidy and Handled are letters: their row buttons keep their size beside wrapping sender names. */
+.letter .unfold .line .primary.sm, .letter .unfold .line .pill { flex: none; }
+.letter .tidyrow div .primary.sm { margin-top: 8px; }
+/* Release 110: Settings › Memory. Each rule has an on/off switch beside Forget; a paused rule reads quieter. */
+.mrow .mact { display: flex; align-items: center; gap: 6px; flex: none; }
+.mrow.paused > div { color: var(--ink2); }
+.switch { position: relative; width: 44px; height: 26px; flex: none; border-radius: 999px; background: var(--fill); border: 1px solid var(--hair); transition: background .2s; }
+.switch i { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .25s var(--ease); }
+.switch.on { background: var(--accent); border-color: transparent; } .switch.on i { transform: translateX(18px); background: #fff; }
+.switch:disabled { opacity: .6; cursor: default; }
+/* Release 110: Tidy's two sub-tabs. A count sits in each tab; the category chips and the destination choice sit under the lead. */
+.tidy .seg.tabs { margin-top: 18px; } .tidy .seg.tabs b { font-weight: 600; color: var(--accent); padding-left: 2px; }
+.tidy .tabbody > .say:first-child { padding-top: 22px; }
+.tidycats { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+.tidy .seg.dial { margin-top: 22px; } .tidy .tabbody .go { padding-top: 16px; }
+.tidy .tidyjob small { display: block; font: 13px var(--sans); color: var(--ink2); padding-top: 6px; }
+.tidy .pat { margin-top: 22px; }
+/* A long sender name or subject in the cleanup list ends in "…" instead of widening the page on a phone. */
+.tidy .unfold { overflow: hidden; } .tidy .unfold .line > div { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tidy .batch .line > div { white-space: nowrap; } .tidy .batch .line small { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Release 114: the tuning card (brief-tune.js). It sits in the letter's own column under the greeting; names are
+   prefixed (tune, c-) because .cal, .row and .go already mean other things here. ── */
+/* The card sits in the letter's own column, under the greeting. When it opens, the page brings all of it into view
+   with a little air above (scroll-margin), so it is never cut by the top bar or the bottom edge. */
+.tune { margin: 16px 0 4px; scroll-margin: 12px 0 14px; padding: 18px 24px 14px; border-radius: 26px; background: var(--card); border: 1px solid var(--hair); box-shadow: var(--shadow); }
+.tune .c-step { font: 600 12px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--ink2); }
+.tune h2 { font: 600 24px/1.2 var(--serif); padding-top: 4px; text-wrap: balance; }
+.tune .c-why { font-family: var(--serif); font-size: 16px; line-height: 1.4; color: var(--ink2); padding-top: 4px; text-wrap: pretty; }
+.tune .c-rows { margin-top: 10px; border-top: 1px solid var(--hair); }
+.tune .c-row { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 5px 2px; border-bottom: 1px solid var(--hair); width: 100%; text-align: left; }
+.tune .c-row .c-who { flex: 1; min-width: 0; line-height: 1.3; }
+.tune .c-row b { display: block; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tune .c-row small { display: block; color: var(--ink2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tune .c-face { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--fill); font: 600 12px var(--sans); color: var(--ink2); }
+.tune .c-tick { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 1.5px solid var(--hair); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.tune .c-tick svg { width: 13px; height: 13px; fill: none; stroke: var(--paper); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .2s; }
+.tune .c-row[aria-pressed="true"] .c-tick, .tune .c-row[aria-checked="true"] .c-tick { background: var(--ink); border-color: var(--ink); }
+.tune .c-row[aria-pressed="true"] .c-tick svg, .tune .c-row[aria-checked="true"] .c-tick svg { opacity: 1; }
+.tune .c-more { display: inline-flex; align-items: center; min-height: 30px; padding: 0 2px; color: var(--ink2); font-weight: 600; font-size: 13px; }
+.tune .c-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; }
+.tune .c-go .primary { min-height: 46px; padding: 0 22px; font-size: 15.5px; } .tune .c-go .pill { min-height: 40px; } .tune .c-go .c-spacer { flex: 1; }
+.tune .c-foot { color: var(--ink2); font-size: 12.5px; padding-top: 10px; }
+.tune.in { animation: tunein .45s var(--ease) both; } @keyframes tunein { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tune.in { animation: none; } }
+@media (max-width: 720px) {
+  .tune { padding: 18px 18px 14px; border-radius: 22px; } .tune h2 { font-size: 23px; } .tune .c-why { font-size: 15.5px; }
+}
+/* A short window (small laptop, small phone): the same card, a little tighter, still on one screen. */
+@media (max-height: 720px) {
+  .tune { padding-top: 16px; padding-bottom: 12px; } .tune h2 { font-size: 22px; padding-top: 4px; } .tune .c-why { font-size: 15px; line-height: 1.4; }
+  .tune .c-rows { margin-top: 8px; } .tune .c-row { min-height: 48px; padding: 4px 2px; } .tune .c-more { min-height: 30px; } .tune .c-go { padding-top: 8px; } .tune .c-foot { padding-top: 6px; }
+}
+/* A small phone (about 375 × 667): the footnote gives way first; the question, the rows and the buttons stay. */
+@media (max-height: 880px) { .tune .c-foot { display: none; } .tune .c-go { padding-bottom: 2px; } }
+@media (max-height: 720px) and (max-width: 720px) { .tune { padding: 14px 16px 10px; } .tune .c-why { font-size: 14.5px; } .tune .c-row { min-height: 46px; padding: 3px 2px; } .tune .c-more { min-height: 28px; } }
+/* A very short window (under about 600px): the step label goes, rows and padding tighten; question, rows and buttons stay. */
+@media (max-height: 600px) {
+  .tune { margin-top: 10px; padding: 12px 20px 10px; } .tune .c-step { display: none; } .tune h2 { font-size: 21px; padding-top: 0; } .tune .c-why { font-size: 14.5px; }
+  .tune .c-rows { margin-top: 6px; } .tune .c-row { min-height: 44px; padding: 2px; } .tune .c-more { min-height: 26px; } .tune .c-go { padding-top: 4px; } .tune .c-go .primary { min-height: 42px; }
+}
+
+/* The one-time Gmail notice under "Done" (22 Nov 2026): a quiet question, not a pop-up. */
+.followask { margin: 14px 0 6px; padding: 16px 20px 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--hair); }
+.followask p { font-size: 15px; line-height: 1.5; color: var(--ink2); text-wrap: pretty; } .followask p b { color: var(--ink); font-weight: 600; }
+.followask .c-go { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; } .followask .c-go .primary { min-height: 42px; padding: 0 20px; font-size: 15px; } .followask .c-go .pill { min-height: 40px; }
+
+/* Ask over Gmail (22 Nov 2026, brief-ask.js): the steps, the answer's numbered emails, the one-time notice. g- prefixed. */
+.g-steps { display: grid; gap: 8px; padding: 2px 0 14px; }
+.g-step { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink2); }
+.g-step i { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1.5px solid var(--hair); display: grid; place-items: center; }
+.g-step.done i { background: var(--ink); border-color: var(--ink); }
+.g-step.done i::after { content: ""; width: 8px; height: 4px; border-left: 1.8px solid var(--paper); border-bottom: 1.8px solid var(--paper); transform: rotate(-45deg) translate(1px, -1px); }
+.g-step.now { color: var(--ink); } .g-step.now i { border-color: #6170FF; border-top-color: transparent; animation: g-spin .8s linear infinite; }
+@keyframes g-spin { to { transform: rotate(360deg); } }
+.g-sec { font: 600 12px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--ink2); padding: 18px 0 2px; }
+.g-mail { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hair); text-decoration: none; color: inherit; }
+.g-sec + .g-mail { border-top: 0; }
+.g-mail .g-n { width: 22px; height: 22px; flex: none; margin-top: 1px; border-radius: 50%; background: var(--fill); display: grid; place-items: center; font: 600 12px var(--sans); color: var(--ink2); }
+.g-mail .g-t { flex: 1; min-width: 0; line-height: 1.35; }
+.g-mail b { display: block; font-size: 15.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-mail small { display: block; color: var(--ink2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-mail .g-when, .g-mail .g-go { flex: none; color: var(--ink2); font-size: 13px; padding-top: 2px; } .g-mail .g-go { text-decoration: underline; text-underline-offset: 3px; }
+.g-ref { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 1px 0 3px; border-radius: 9px; background: var(--fill); font: 600 11px var(--sans); color: var(--ink2); vertical-align: 3px; }
+.g-more { display: block; padding: 10px 0; font-size: 14px; color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
+.g-foot { display: block; color: var(--ink2); font-size: 12.5px; line-height: 1.45; padding: 14px 0 6px; border-top: 1px solid var(--hair); margin-top: 6px; }
+.g-ask p:not(.aa) { font-size: 15px; line-height: 1.55; color: var(--ink2); padding-top: 10px; text-wrap: pretty; }
+.g-ask .g-btns { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 8px; } .g-ask .primary { min-height: 44px; padding: 0 22px; font-size: 15.5px; }
+/* On a phone the sheet uses nearly the whole screen, so an answer and its emails are not read through a slot. */
+@media (max-width: 560px) { .askbox { padding: 3vh 10px 0; } .askcard { max-height: 92vh; max-height: 92dvh; border-radius: 26px; } .askbody { padding: 18px 20px 6px; } .g-mail .g-when { display: none; } }
+.mcard.g-set { margin-top: 12px; }
