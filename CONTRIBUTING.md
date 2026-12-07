@@ -1,56 +1,76 @@
-# Contributing
+# Contributing to Xaviour
 
-Thank you for looking. Xaviour reads private mail, so the rules below are stricter than in most projects.
+Thank you for being here. Xaviour is open source so that people can see exactly how their mail is handled, run it
+themselves, and make it better. This guide gets you from clone to pull request.
 
-## Ground rules
+Xaviour reads private mail, so a few rules are stricter than in most projects. They are short, and they are
+[listed below](#guardrails).
 
-1. **No real mail, names or addresses in code, tests, fixtures or screenshots.** Use `example.com` and invented
-   people. A pull request with real correspondence is closed, not fixed.
-2. **No secrets in source or committed config.** Credentials come from the configured secret provider.
-3. **Nothing is sent without the owner's confirmation.** Any change that acts on a mailbox (send, archive, label,
-   trash) needs a test that proves the owner agreed to it first.
-4. **Model answers are closed codes.** A model may choose from a fixed set; its free text is never acted on.
+## Good first contributions
+
+| Area | What helps | Where to look |
+|---|---|---|
+| **Connectors** | Outlook / Microsoft 365, Microsoft Teams, Slack. A connector reads from a provider and hands events to the engine; it decides nothing itself. Open a feature request first so the event shape is agreed. | `vnext/src/connectors` |
+| **Triage rules** | Better deterministic rules, each with tests showing what it changes and what it must never touch. | `vnext/src`, `vnext/tests` |
+| **UI polish** | The Brief, cards, Ask, Settings and the phone layout. | `vnext/web/dock` |
+| **Self-hosting with Docker / Compose** | There is no container setup for self-hosters yet. A small, documented one would help many people. | `docs/SELF_HOSTING.md` |
+
+Not sure where to start? Write to **christopher@xaviour.ai** or open an issue.
+
+## Set up
+
+You need Node 26, pnpm 11 and (for the full app) PostgreSQL 17.
+
+```bash
+git clone https://github.com/xaviour-ai-2026/xaviour.git && cd xaviour
+pnpm install --frozen-lockfile
+```
+
+**Work without a mailbox.** The demo harness serves the real Brief page on invented data: no database, no Google
+account, no model.
+
+```bash
+node --import ./apps/web/scripts/register-ts.mjs vnext/tools/demo-harness.ts   # http://localhost:8852
+```
+
+To run the full app against your own mailbox, follow [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md).
+
+## Run the checks
+
+Run these before you open a pull request.
+
+| Where | Command | What it checks |
+|---|---|---|
+| `apps/web` | `pnpm typecheck` | Types |
+| `apps/web` | `pnpm test` | The web app and API |
+| `vnext` | `npm test` | The reading and sorting engine |
+
+## Guardrails
+
+These are not negotiable, and a pull request that breaks one is closed rather than fixed.
+
+1. **`.example` data only.** No real mail, names or addresses in code, tests, fixtures, issues or screenshots.
+   Use `example.com` senders and invented people. Screenshots come from the demo harness.
+2. **A human confirms every send.** Any change that acts on a mailbox (send, archive, label, trash) needs a test
+   proving the owner agreed first.
+3. **Model answers are closed codes.** A model may choose from a fixed list; its free text is never acted on.
+4. **No secrets in source or committed config.** Credentials come from the configured secret provider.
 5. **Pin exact dependency versions.** No floating tags, and nothing published less than a day ago.
-
-## Where help is most welcome
-
-- **Connectors (Outlook, Microsoft Teams, Slack).** Xaviour reads Gmail and Google Calendar today. A connector reads
-  from a provider and hands events to the engine in `vnext`; it does not decide anything itself. Open a feature
-  request first so the shape of the events can be agreed before you write code.
-- **Triage improvements.** Better rules, with tests that show what they change and what they must never touch.
-- **Interface polish.** The Brief, cards, Ask and the phone layout.
-- **Self-hosting.** Setup notes, other model providers, and fixes for anything that assumes AWS.
-
-## Working without a mailbox
-
-The demo harness serves the real Brief page on invented data, with no database, Google account or model:
-
-```
-node --import ./apps/web/scripts/register-ts.mjs vnext/tools/demo-harness.ts     # http://localhost:8852
-```
-
-Screenshots in issues, pull requests and `docs/assets` must come from it (or from other invented data).
 
 ## How a contribution goes
 
-1. Open an issue with the bug report or feature request template, or comment on an existing one, so work is not
-   done twice.
-2. Fork, branch, and keep the change to one thing.
-3. Run the checks below and fill in the pull request template.
-4. A maintainer reviews it. Changes that touch sending, permissions or what a model may see get a slower, closer
-   review.
-
-## Before you open a pull request
-
-- `pnpm install --frozen-lockfile`
-- In `apps/web`: `pnpm test` and `pnpm typecheck`
-- In `vnext`: `npm test`
-- Say what you changed and what you deliberately did not touch.
+1. **Open or pick an issue** (bug report or feature request template) so work is not done twice.
+2. **Fork and branch.** Keep the change to one thing.
+3. **Run the checks** and fill in the pull request template: what you changed, and what you deliberately left alone.
+4. **Review.** Changes that touch sending, permissions or what a model may see get a slower, closer review.
 
 ## Feedback and direct contact
 
-Not everything needs a pull request. Product feedback, ideas and notes from running Xaviour yourself are welcome
-directly: **christopher@xaviour.ai**. Please never include real emails or personal data. Security problems follow
-[SECURITY.md](SECURITY.md). Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Not everything needs a pull request. Product feedback, ideas and notes from running Xaviour yourself go straight to
+the founder: **christopher@xaviour.ai**. Please never include real emails or personal data.
 
-By contributing you agree that your contribution is licensed under Apache-2.0.
+- Security problems: [SECURITY.md](SECURITY.md), never a public issue.
+- Behaviour: the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+By contributing you agree that your contribution is licensed under Apache-2.0. The Xaviour name and brand are not
+part of that licence: see [NOTICE](NOTICE).
