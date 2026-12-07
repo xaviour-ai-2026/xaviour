@@ -88,7 +88,7 @@
     "test:connection": "node --import ./scripts/register-ts.mjs --test server/identity/connectionState.test.ts",
     "test:mobilesession": "node --import ./scripts/register-ts.mjs --test server/identity/mobileSession.test.ts",
     "test:mobileauth": "node --import ./scripts/register-ts.mjs --test server/identity/mobileAuth.test.ts",
-    "test:dataroute": "node --import ./scripts/register-ts.mjs --test server/identity/dataRouteAuth.test.ts",
+    "test:dataroute": "node --import ./scripts/register-ts.mjs --test server/identity/dataRouteAuth.test.ts server/identity/legacyTidyRemoved.test.ts",
     "test:mobilesessionspg": "node --import ./scripts/register-ts.mjs --test server/identity/mobileSessionsPg.test.ts",
     "test:voice": "node --import ./scripts/register-ts.mjs --test server/voice/voice.test.ts server/voice/context.test.ts server/voice/dayAnswers.test.ts server/voice/turnClass.test.ts",
     "test:voicees": "node --import ./scripts/register-ts.mjs --test server/voice/voiceSpanish.test.ts",

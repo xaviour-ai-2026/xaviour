@@ -19,7 +19,6 @@ import { getPipelineEnv } from "@/server/pipeline/env";
 import * as store from "@/server/pipeline/store";
 import * as details from "@/server/pipeline/details";
 import * as drafts from "@/server/pipeline/drafts";
-import * as tidy from "@/server/pipeline/tidy";
 import * as tidyApi from "@/server/pipeline/tidyApi";
 import type * as preferences from "@/server/pipeline/preferences";
 import * as actions from "@/server/pipeline/actions";
@@ -211,12 +210,10 @@ async function dispatch(request: Request, resolved: { user: AuthenticatedUser; c
         return NextResponse.json(await askXaviour.openObject(user, ctx(), arg(0), arg(1), arg(2)));
       case "askPeek": // (conversationId, kind, id, reveal?) — Quick Peek: bounded detail, no new turn; codes masked unless reveal="1"
         return NextResponse.json(await askXaviour.peekObject(user, ctx(), arg(0), arg(1), arg(2), arg(3) === "1"));
-      // Phase 2 Tidy batch lifecycle: prepare (no Gmail writes) → the user's
-      // explicit approval → execute (label+archive, ≤20, reversible) → undo.
-      case "tidyPrepareBatch":
-        return NextResponse.json(await tidy.prepareBatch(ctx(), env, arg(0)));
-      case "tidyPendingBatch":
-        return NextResponse.json(tidy.getPendingBatch());
+      // The Phase 2 operator batch methods (tidyPrepareBatch, tidyPendingBatch, tidyPrepare*Canary,
+      // tidyPrepareScaleBatch, tidyReconcile) were removed on 2026-12-07: they kept every user's
+      // prepared batch in ONE shared file with no owner, so one signed-in user could read or drop
+      // another's. The per-user Tidy jobs above (tidyStartJob / tidyStartSelected) replace them.
       // Decision engine — DRY RUN ONLY. There is deliberately no generic
       // "run this action" case here: a caller cannot name an action. The Tidy
       // UI writes through tidyCleanNow/tidyUndo above (lane derived
@@ -283,14 +280,6 @@ async function dispatch(request: Request, resolved: { user: AuthenticatedUser; c
         return NextResponse.json(env.prefs.setRuleStatus(arg(0), arg(1) as "active" | "superseded_by_semantic_model", arg(2) || undefined));
       case "prefsRemove":
         return NextResponse.json({ removed: env.prefs.removeRule(arg(0)) });
-      case "tidyPrepareReceiptCanary":
-        return NextResponse.json(await tidy.prepareReceiptCanary(ctx(), env, arg(0), Number(arg(1)) || 10));
-      case "tidyReconcile":
-        return NextResponse.json({ refreshed: await tidy.reconcileExecuted(ctx(), env, arg(0)) });
-      case "tidyPrepareScaleBatch":
-        return NextResponse.json(await tidy.prepareScaleBatch(ctx(), env, arg(0), Number(arg(1)) || 100));
-      case "tidyPrepareCanary":
-        return NextResponse.json(tidy.prepareCanary(env, arg(0), Number(arg(1)) || 5));
       default:
         return NextResponse.json({ error: `Unknown method ${method}` }, { status: 400 });
     }

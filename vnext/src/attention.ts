@@ -62,6 +62,23 @@ function threatLapsed(sys: Sys, sit: Situation): boolean {
   const limit = windows.length ? Math.max(...windows) + THREAT_GRACE_DAYS : THREAT_UNDATED_DAYS;
   return newestAgeDays(sys, sit) > limit && confirmedDeadline(sys, sit) === null;
 }
+/** Rule 2 (7 Dec 2026, XAV-107): a "worth knowing" notice is a snapshot too. After this many days with nothing dated still ahead
+ *  it is filed as quiet (kept, never deleted, one tap brings it back). Evidence: 126 of 231 worth-knowing cards in the pilot
+ *  mailbox were 30-90 days old. Only notices that merely inform age (KNOW_AGES below). */
+export const NOTICE_KNOW_DAYS = 30;
+/** The only notice families that age: ones that merely inform. An allow-list on purpose, so a family nobody thought about
+ *  (security, sign-in, a support case, a booking or flight change, money that may still be owed) keeps standing. */
+const KNOW_AGES = new Set(["action_advised", "budget_threshold", "unclassified", "registration_pending", "deprecation", "payment_refund", "deposit_paid", "payment_notice"]);
+/** True when a "know" notice may leave Today: all mail automated, old enough, every open notice of an ageing family and none
+ *  conflicted, nothing dated ahead (whoever read the date, confirmed or not: a doubtful future date holds the card), and no
+ *  security alert the owner did not expect. */
+function noticeAgedOut(sys: Sys, sit: Situation, open: { families: string[]; status: string }[], facts: { predicate: string; value: string }[]): boolean {
+  if (newestAgeDays(sys, sit) <= NOTICE_KNOW_DAYS || confirmedDeadline(sys, sit) !== null) return false;
+  if (!sys.correlator.eventsOf(sit.id).every((e) => isAutomatedEvent(sys.graph, e))) return false; // never lowers mail a person wrote
+  if (!open.every((n) => n.status !== "conflicted" && n.families.length > 0 && n.families.every((f) => KNOW_AGES.has(f)))) return false;
+  if (facts.some((f) => f.predicate === "deadline" && /^\d{4}-\d{2}-\d{2}$/.test(f.value) && Date.parse(f.value) + DAY_MS > sys.clock.nowMs())) return false;
+  return !unexpectedSecurity(sys, sit);
+}
 const hasStandingObligation = (notices: { families: string[] }[], lapsed = false): boolean =>
   notices.some((n) => n.families.some((f) => NEVER_AGES.has(f) && !(lapsed && f === "suspension_risk")));
 export const isTimeBoundCode = (title: string): boolean => CODE_RE.test(title);
@@ -84,6 +101,8 @@ export type AttentionReason =
   | "MACHINE_NO_CONSEQUENCE" | "OWN_MAIL" | "CLOSED"
   // Phase 3G: lifecycle and ownership read from the sender's own later word and from confirmed authorship.
   | "EVENT_UPCOMING" | "EVENT_PASSED" | "WAITING_ON_VENDOR" | "NOTICE_SUPERSEDED"
+  // Rule 2 (XAV-107): a notice that only informed, older than NOTICE_KNOW_DAYS with nothing dated ahead.
+  | "NOTICE_AGED"
   // From structured corrections (src/corrections.ts): the user's own word about this Situation.
   | "USER_CLAIMED" | "USER_FLAGGED" | "AUTHORSHIP_DENIED" | "OWNED_BY_OTHER"
   // Reconciliation (2026-11-12): the user's own message came back undelivered and they have not written again.
@@ -187,6 +206,7 @@ export function explainAttention(sys: Sys, sit: Situation): { level: Attention; 
     // ("could you give me an update on the case?"), so it is theirs to answer. A newer notice keeps it "worth knowing".
     const lastNotice = open.map((n) => sys.log.get(n.eventId).occurredAt).sort().at(-1) ?? "";
     if (d.waitingOnOthers.some((w) => sys.log.get(w.eventId).occurredAt > lastNotice)) return is("watching", "WAITING_ON_OTHER");
+    if (noticeAgedOut(sys, sit, open, facts)) return is("quiet", "NOTICE_AGED");
     return is("must_know", open.every((n) => n.status === "conflicted") ? "NOTICE_SETTLEMENT_HINTED" : "NOTICE_KNOW");
   }
   if (d.waitingOnOthers.length) return is("watching", "WAITING_ON_OTHER");

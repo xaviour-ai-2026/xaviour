@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { attentionOf, explainAttention } from "../src/attention.ts";
+import { projectSituation } from "../src/clientProjection.ts";
 import { classifyAutomated, demandOf } from "../src/consequence.ts";
 import { decide } from "../src/decisionApi.ts";
 import { processPending, wake } from "../src/orchestrator.ts";
@@ -113,13 +114,35 @@ test("B3 the invariant: a subject that matches a consequential family is shown, 
   }
 });
 
+test("B4b rule 2: a notice that only informs is filed as quiet after 30 days; security, cases, travel, dated and human mail stand", () => {
+  const later = (id: string, days: number) => {
+    const k = run(CASES.find((c) => c.id === id)!);
+    k.sys.clock.advance(days * 24 * 3_600_000);
+    for (const a of [ACC.gmail, ACC.teams, ACC.cal, ACC.files]) k.sys.leases.renew(a, a === ACC.gmail ? "gmail" : a === ACC.teams ? "teams" : a === ACC.cal ? "google_calendar" : "files");
+    return { k, at: levelOf(k.sys, k.last) };
+  };
+  // A spending alert and an advisory: shown for 30 days, then quiet, kept, with a card that says why and offers no closing action.
+  for (const id of ["auto-8", "auto-2"]) {
+    assert.deepEqual(later(id, 29).at, { level: "must_know", reason: "NOTICE_KNOW" }, `${id} at 29 days`);
+    const { k, at } = later(id, 31);
+    assert.deepEqual(at, { level: "quiet", reason: "NOTICE_AGED" }, `${id} at 31 days`);
+    const card = projectSituation(k.sys, SESSION, sitOf(k.sys, k.last).id)!;
+    assert.deepEqual([card.section, card.attentionLevel, card.candidateSection, card.primaryAction], ["Tidy", "QUIET", "HANDLED", null]);
+    assert.match(card.reason, /more than 30 days ago/);
+    assert.ok(card.correctionOptions.some((o) => o.correction === "this_is_mine"), "one tap brings it back");
+  }
+  // What never ages: sign-in and security, a support case, a flight change, a retirement with its date still ahead, a person's mail.
+  for (const id of ["sec-5", "sec-6", "sec-7", "sec-8", "case-1", "auto-7", "ask-3"]) assert.notEqual(later(id, 120).at.reason, "NOTICE_AGED", id);
+  for (const id of ["sec-5", "sec-8", "case-1", "auto-7"]) assert.equal(later(id, 120).at.level, "must_know", id);
+});
+
 test("B4 attention is computed from current state, never from the stored row", () => {
   // An act notice whose stored row is overwritten to look settled still needs the user: the level re-reads the evidence.
   const d = run(CASES.find((c) => c.id === "bill-1")!);
   const sit = sitOf(d.sys, d.last);
   sit.state = "watching"; sit.stateCause = "NOTICE_MUST_KNOW";
   assert.deepEqual([explainAttention(d.sys, sit), canvas(d.sys, SESSION).status], [{ level: "needs_you", reason: "NOTICE_ACTION" }, "NEEDS_YOU"]);
-  // A must-know never ages out by itself: three months later it is still shown.
+  // A security must-know never ages out by itself: three months later it is still shown (rule 2 ages only notices that merely inform).
   const k = run(CASES.find((c) => c.id === "sec-5")!);
   k.sys.clock.advance(90 * 24 * 3_600_000);
   for (const a of [ACC.gmail, ACC.teams, ACC.cal, ACC.files]) k.sys.leases.renew(a, a === ACC.gmail ? "gmail" : a === ACC.teams ? "teams" : a === ACC.cal ? "google_calendar" : "files");

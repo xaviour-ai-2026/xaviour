@@ -76,7 +76,7 @@ function offered(sys: Sys, sit: Situation): Correction[] {
     case "USER_FLAGGED": return ["this_is_mine", "not_mine", "someone_else_owns", "already_handled", "not_important"];
     case "OWNED_BY_OTHER": return ["this_is_mine", "already_handled", "not_important"];
     case "WAITING_ON_OTHER": case "WAITING_ON_VENDOR": return ["this_is_mine", "already_handled", "someone_else_owns", "xaviour_got_this_wrong"];
-    case "NOTICE_SUPERSEDED": case "EVENT_PASSED": return ["this_is_mine", "xaviour_got_this_wrong"];
+    case "NOTICE_SUPERSEDED": case "EVENT_PASSED": case "NOTICE_AGED": return ["this_is_mine", "xaviour_got_this_wrong"];
     case "CLOSED": return ["this_is_mine", "xaviour_got_this_wrong"]; // "Bring back" on a handled card (Phase 3G)
     default: break;
   }

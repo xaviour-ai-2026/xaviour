@@ -9,7 +9,7 @@
 const V = window.V4, A = V.A, { esc, I } = V;
 const S = () => V.S;
 /* Every Handled reason the engine can give (vnext/src/attention.ts AttentionReason), in plain words. */
-const REASON = { MACHINE_NO_CONSEQUENCE: 'Routine, no consequence for you', NOTICE_SUPERSEDED: 'Settled by what followed', OWN_MAIL: 'Your own mail, nothing asked back', CLOSED: 'Closed by you',
+const REASON = { MACHINE_NO_CONSEQUENCE: 'Routine, no consequence for you', NOTICE_SUPERSEDED: 'Settled by what followed', NOTICE_AGED: 'A notice older than 30 days, nothing dated ahead', OWN_MAIL: 'Your own mail, nothing asked back', CLOSED: 'Closed by you',
   EVENT_PASSED: 'Events that have passed', EVENT_UPCOMING: 'Upcoming events, nothing to do', NOTICE_ACKNOWLEDGED: 'Notices you acknowledged', PERSON_NOTHING_OWED: 'People who are owed nothing',
   PAYMENT_VERIFIED_RECEIVED: 'Payments confirmed received', NOTICE_SETTLEMENT_HINTED: 'Notices that look settled', WAITING_ON_VENDOR: 'Waiting on a company', USER_CLAIMED: 'You said these are yours',
   USER_FLAGGED: 'You said Xaviour got these wrong', AUTHORSHIP_DENIED: 'You said you didn’t write these', OWNED_BY_OTHER: 'Someone else owns these', IN_FLIGHT: 'Being sent', READ_AWAITING_DISMISS: 'Read, waiting to be closed' };

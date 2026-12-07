@@ -140,7 +140,7 @@ const OWNER: Record<AttentionReason, NextMoveOwner> = {
   NOTICE_KNOW: "NONE", NOTICE_SETTLEMENT_HINTED: "NONE", PAYMENT_VERIFIED_RECEIVED: "NONE",
   WAITING_ON_OTHER: "OTHER", OWNED_BY_OTHER: "OTHER", DEFERRED: "XAVIOUR", IN_FLIGHT: "XAVIOUR", NOTICE_ACKNOWLEDGED: "NONE", PERSON_NOTHING_OWED: "NONE",
   MACHINE_NO_CONSEQUENCE: "NONE", OWN_MAIL: "NONE", CLOSED: "NONE",
-  EVENT_UPCOMING: "NONE", EVENT_PASSED: "NONE", WAITING_ON_VENDOR: "OTHER", NOTICE_SUPERSEDED: "NONE",
+  EVENT_UPCOMING: "NONE", EVENT_PASSED: "NONE", WAITING_ON_VENDOR: "OTHER", NOTICE_SUPERSEDED: "NONE", NOTICE_AGED: "NONE",
 };
 /** Where a card lives. Exhaustive by type. QUIET reasons, and only they, map to Tidy. */
 const SECTION: Record<AttentionReason, Section> = {
@@ -151,7 +151,7 @@ const SECTION: Record<AttentionReason, Section> = {
   // In flight is "not fully understood" only so it can never be quiet; it is Xaviour's move, not a question for the user.
   IN_FLIGHT: "Waiting", WAITING_ON_OTHER: "Waiting", OWNED_BY_OTHER: "Waiting", DEFERRED: "Waiting", NOTICE_ACKNOWLEDGED: "Waiting", PERSON_NOTHING_OWED: "Waiting",
   MACHINE_NO_CONSEQUENCE: "Tidy", OWN_MAIL: "Tidy", CLOSED: "Tidy",
-  EVENT_UPCOMING: "Today", EVENT_PASSED: "Tidy", WAITING_ON_VENDOR: "Waiting", NOTICE_SUPERSEDED: "Tidy",
+  EVENT_UPCOMING: "Today", EVENT_PASSED: "Tidy", WAITING_ON_VENDOR: "Waiting", NOTICE_SUPERSEDED: "Tidy", NOTICE_AGED: "Tidy",
 };
 /**
  * Phase 3G/3I candidate information architecture, computed beside the current sections and NOT yet shown: NOW (the
@@ -165,7 +165,7 @@ const CANDIDATE: Record<AttentionReason, CandidateSection> = {
   NOT_UNDERSTOOD: "DECIDE", OWN_ADDRESS_UNPROVEN: "DECIDE",
   NOTICE_KNOW: "WORTH_KNOWING", NOTICE_SETTLEMENT_HINTED: "WORTH_KNOWING", PAYMENT_VERIFIED_RECEIVED: "WORTH_KNOWING", EVENT_UPCOMING: "WORTH_KNOWING",
   IN_FLIGHT: "WAITING", WAITING_ON_OTHER: "WAITING", WAITING_ON_VENDOR: "WAITING", OWNED_BY_OTHER: "WAITING", DEFERRED: "WAITING", NOTICE_ACKNOWLEDGED: "WAITING", PERSON_NOTHING_OWED: "HANDLED",
-  MACHINE_NO_CONSEQUENCE: "HANDLED", OWN_MAIL: "HANDLED", CLOSED: "HANDLED", NOTICE_SUPERSEDED: "HANDLED", EVENT_PASSED: "HANDLED",
+  MACHINE_NO_CONSEQUENCE: "HANDLED", OWN_MAIL: "HANDLED", CLOSED: "HANDLED", NOTICE_SUPERSEDED: "HANDLED", NOTICE_AGED: "HANDLED", EVENT_PASSED: "HANDLED",
 };
 export const candidateSectionOf = (reason: AttentionReason): CandidateSection => CANDIDATE[reason];
 /** "3 need you now · 2 to decide · 4 more to know": each number is a space the canvas shows, never a sum across them. */
@@ -297,6 +297,7 @@ function reasonText(sys: Sys, sit: Situation, reason: AttentionReason, d: Derive
     case "EVENT_UPCOMING": return "An event you registered for is coming up. Worth knowing; nothing to decide.";
     case "NOTICE_SUPERSEDED": return `${familyText(sys, sit, d)}, then the sender said it was settled. Handled.`;
     case "EVENT_PASSED": return "An event you registered for has taken place. Handled.";
+    case "NOTICE_AGED": return `${familyText(sys, sit, d)}, more than 30 days ago with nothing dated ahead. Filed as quiet; kept, not deleted.`;
     case "OWNED_BY_OTHER": return "You said someone else owns this. Xaviour keeps an eye on it.";
     case "DEFERRED": return `You set this aside until ${day(sit.deferredUntil!)}. Xaviour will bring it back.`;
     case "NOTICE_ACKNOWLEDGED": return "You acknowledged this. Xaviour keeps an eye on it.";
@@ -332,7 +333,7 @@ function actionsFor(sit: Situation, reason: AttentionReason, prepared: boolean, 
       case "WAITING_ON_OTHER": case "OWNED_BY_OTHER": case "NOTICE_ACKNOWLEDGED": case "PERSON_NOTHING_OWED": return { primary: see, secondary: [ack("Stop following")] };
       case "WAITING_ON_VENDOR": return { primary: see, secondary: [ack("Stop following")] };
       case "EVENT_UPCOMING": return { primary: ack("Got it"), secondary: [see] };
-      case "NOTICE_SUPERSEDED": case "EVENT_PASSED": return { primary: null, secondary: [see] };
+      case "NOTICE_SUPERSEDED": case "EVENT_PASSED": case "NOTICE_AGED": return { primary: null, secondary: [see] };
       case "DEFERRED": return { primary: see, secondary: [ack("Done")] };
       case "IN_FLIGHT": return { primary: null, secondary: [] };
       case "MACHINE_NO_CONSEQUENCE": case "OWN_MAIL": case "CLOSED": return { primary: null, secondary: [see] };
@@ -625,7 +626,7 @@ export function recommendationOf(c: Omit<SituationProjection, "recommendation">,
     case "DEFERRED": return r("Held for later at your request. Xaviour brings it back when due.", "“Done” closes it now.");
     case "OWN_ADDRESS_UNPROVEN": case "USER_FLAGGED": case "AUTHORSHIP_DENIED": return r("Xaviour needs your word on this one; pick the answer that is true.", "Your answer corrects Xaviour’s understanding and re-files the card.");
     case "IN_FLIGHT": return r("A send you approved is being carried out and verified.", null);
-    case "NOTICE_ACKNOWLEDGED": case "PERSON_NOTHING_OWED": case "EVENT_PASSED": case "NOTICE_SUPERSEDED": case "MACHINE_NO_CONSEQUENCE": case "OWN_MAIL": case "CLOSED":
+    case "NOTICE_ACKNOWLEDGED": case "PERSON_NOTHING_OWED": case "EVENT_PASSED": case "NOTICE_SUPERSEDED": case "NOTICE_AGED": case "MACHINE_NO_CONSEQUENCE": case "OWN_MAIL": case "CLOSED":
       return r("Nothing is needed from you.", c.primaryAction ? "Your choice is recorded; nothing is sent." : null);
   }
 }

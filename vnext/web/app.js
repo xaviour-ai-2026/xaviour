@@ -237,7 +237,7 @@ function waitingContent(){const w=of('Waiting'),g=o=>w.filter(c=>c.nextMoveOwner
 /* Every supporting widget hidden: say so, rather than show an empty space that reads as "nothing here". */
 const allHidden=space=>WIDGETS[space].every(([id])=>isHidden(space,id))?`<div class="empty-line">Everything in ${space} is hidden on this canvas. <button class="textbtn" data-action="restore-layout" data-space="${space}">Restore default</button></div>`:'';
 /* Handled leads with the outcome, not a list: what was settled and how, and that nothing was lost. */
-const OUTCOME={MACHINE_NO_CONSEQUENCE:'Routine',OWN_MAIL:'Your own mail',CLOSED:'Closed by you',NOTICE_SUPERSEDED:'Settled by what followed',EVENT_PASSED:'Event took place',PERSON_NOTHING_OWED:'Nothing owed'};
+const OUTCOME={MACHINE_NO_CONSEQUENCE:'Routine',OWN_MAIL:'Your own mail',CLOSED:'Closed by you',NOTICE_SUPERSEDED:'Settled by what followed',NOTICE_AGED:'Older than 30 days',EVENT_PASSED:'Event took place',PERSON_NOTHING_OWED:'Nothing owed'};
 const outcomeOf=c=>OUTCOME[c.reasonCode]||'Handled';
 function handledContent(){const t=of('Handled'),groups=new Map();for(const c of t){const k=c.reasonCode==='CLOSED'?'Closed':c.party.display;groups.set(k,[...(groups.get(k)||[]),c])}
  const sorted=[...groups.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
