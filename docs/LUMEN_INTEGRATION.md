@@ -6,8 +6,8 @@ not been confirmed it says so.
 
 ## 1. Get a token
 
-In Xaviour: **Settings › Lumen › Create a token**. Choose "Read and act" or "Read only". The token (`xms_…`) is shown
-once; Xaviour stores only its hash. It works for 30 days, then stops. Up to 5 tokens at a time. Revoke one in the same
+In Xaviour: **Settings › Lumen › Create a token**. Choose "Read and act" or "Read only". The token is `xms_` followed
+by exactly 43 letters, digits, dashes or underscores (`^xms_[A-Za-z0-9_-]{43}$`). It is shown once; Xaviour stores only its hash. It works for 30 days, then stops. Up to 5 tokens at a time. Revoke one in the same
 place and it stops at once.
 
 Store the token in the operating system's keychain. Never put it in a web view, a URL, a log or local storage.
@@ -33,7 +33,7 @@ Store the token in the operating system's keychain. Never put it in a web view, 
 | 404 | `{"error":"not_found"}` | Feature not switched on for this account, or unknown path | Hide that part of the UI |
 | 409 | `{"error":"Not connected","reconnectRequired":true}` | Google access has lapsed | Show "Open Xaviour to reconnect Google" |
 | 415 / 413 / 400 | `{"error":"invalid_request","reasons":[…]}` | Wrong content type, body too large, bad JSON or field | Fix the request |
-| 429 | `{"error":"rate_limited",…}` + `Retry-After: 60` | Over 240 requests a minute | Wait for `Retry-After` |
+| 429 | `{"error":"rate_limited",…}` + `Retry-After: 60` | Over 240 requests a minute (enforced only while the beta-onboarding switch is on) | Wait for `Retry-After` |
 | 500 | (shape not confirmed) | Server fault | Back off, retry later |
 
 ## 3. What a token can reach
@@ -55,7 +55,18 @@ Anything not in this table needs a full sign-in and answers 403 to a token.
 | act | `POST /api/vnext/memory/{id}/forget`, `…/pause` | Forget or pause a learned rule |
 
 Other `act` routes exist (`insight`, `rewrite`, `revise`, `suggested-reply`, `story`, `compose`, `offer`,
-`tidy/archive-sender`); Lumen's pill and orbit do not need them.
+`tidy/archive-sender`); Lumen's pill and orbit do not need them. `story` is a GET but sits in the `act` group, so a
+read-only token cannot use it.
+
+**Say this plainly to the user:** a "Read and act" token does more than mark things done. It can also postpone a
+card, correct it, start a Gmail read, forget or pause a learned rule, change a draft's text, ask the model for an
+insight (which spends the owner's daily model limit) and archive a sender's mail. It can never send.
+
+**One-account features.** Some things exist only for accounts that have the Brief page switched on (today: the
+pilot owner only). For every other account:
+- cards carry no `brief` object (section 4), so build sentences from `title`, `reason` and `attentionLevel`;
+- `acknowledge` with `close: true`, and the `insight` and `story` routes, answer `404 {"error":"not_found"}`.
+  Treat that 404 as "not available for this account", not as a fault to retry.
 
 **Deliberately closed to every token:** sending of any kind, the full original email (`…/source/…`), Ask over Gmail
 (`/api/vnext/ask/gmail`), sign-in codes (`…/code`), consent, calibration reads, the two Gmail consent switches, and
@@ -86,6 +97,25 @@ Each card in `situations` (fields a UI needs; there are others):
 - `primaryAction`, `secondaryActions[]`: each `{action,label,via}` where `via` is `"decision"` or `"detail"`
 - `correctionOptions[{correction,label,aspects?}]`
 - `preparedAction` (or null), `draft{state,why}`
+- `candidateSection`: `NOW | DECIDE | WAITING | WORTH_KNOWING | HANDLED` (`HANDLED` = closed)
+- `ownerRepliedLast: true` (only when set): the owner wrote last, so the card is waiting on someone else
+- `vip: true` (only when set): from a person the owner said should never wait
+- `attentionLevel`: `NEEDS_YOU | MUST_KNOW | NOT_FULLY_UNDERSTOOD | WATCHING | QUIET`
+- `brief` (Brief-page accounts only; may be null when no message of the card was read): closed codes, never free
+  text. `tier` (`needs_owner`, `worth_knowing`, …), `kind` (for example `payment_or_invoice`, `invitation`,
+  `message_from_a_person`), `action` (`pay`, `respond_or_act`, `verify_or_decide`, `none`), `deadline`
+  (`YYYY-MM-DD…` or null), `consequence` (`service_or_access_loss`, `financial_or_legal`, `a_person_is_waiting`,
+  `missed_opportunity_only`, `none`), `stakes`, `confidence` (`clear | likely | guess`), `timelyKind`,
+  `timelyMoment`, and `likely{at,title,eventId}` when a later email probably settles the card.
+
+There is no `cards` key; the list is always `situations`.
+
+**Do not read an empty list as "all clear".** Check `header.status` and `sync.state` first: while they say
+`CHECKING`, `DEGRADED` or `DISCONNECTED` (or `checking` / `degraded` / `reconnect`), say so instead.
+
+**Size.** The reply holds every card, so it grows with the mailbox: a Brief with about a thousand cards can reach
+megabytes (not measured exactly). A client with a size limit must treat an over-limit reply as a failure, never
+as an empty Brief.
 
 Offer only the actions the card lists. An action the card does not list is refused (`NOT_OFFERED`).
 
@@ -123,8 +153,8 @@ refused (`400 … "UNKNOWN_FIELD:<name>"`).
 
 | action | extra fields | available to a token |
 |---|---|---|
-| `acknowledge` | optional `close: true` | yes |
-| `defer` | `until` | yes |
+| `acknowledge` | optional `close: true` ("Done": closes any card) | yes; `close` only on Brief-page accounts, else 404 |
+| `defer` | `until`: an ISO time in the future, at most 30 days ahead (else `400 invalid_decision`, `UNTIL`) | yes |
 | `confirm_settled`, `still_open`, `mark_read`, `resolve_live` | none | yes |
 | `edit` | `proposalId, proposalVersion, contextVersion, body` | yes (changes the draft text only) |
 | `approve` | `proposalId, proposalVersion, contextVersion, contentHash` | **no: this is the send** |
@@ -187,5 +217,6 @@ Expected: `read 200`, `send 403`.
 ## 7. Not confirmed yet
 
 - A real call from Lumen against production.
+- The byte size of a large real Brief reply.
 - The body of a 500 answer, and what `ask` answers when the daily model limit is reached.
 - `GET /api/mobile/auth/session` is listed for tokens in the code but is of no use to Lumen; do not depend on it.
