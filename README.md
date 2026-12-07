@@ -103,9 +103,9 @@ node --import ./apps/web/scripts/register-ts.mjs vnext/tools/demo-harness.ts   #
 
 | You need | Version | Notes |
 |---|---|---|
-| Node.js | 26 | The version the project is verified on |
+| Node.js | 22 or newer | Tested on 22 and 26 |
 | pnpm | 11 | Pinned in `package.json` (`packageManager`) |
-| PostgreSQL | 17 | Holds all state, including your rules and spend records |
+| PostgreSQL | 16 or newer | Tested on 16 and 17. Holds all state, including your rules and spend records |
 | Google Cloud project | n/a | An OAuth client (type "Web application") with the Gmail and Calendar APIs enabled |
 | Model provider | optional | Claude on Amazon Bedrock (`eu-west-1`, the default) **or** an Anthropic API key. Without one, mail is sorted by rules only |
 

@@ -226,7 +226,12 @@ test("3A-timeout a Gmail request that never answers is aborted by the transport'
   const neverAnswers = (_url: string, init: { signal?: AbortSignal }) => new Promise<never>((_resolve, reject) => { calls++; init.signal?.addEventListener("abort", () => reject(init.signal!.reason)); });
   const transport = new HttpGmailReadTransport({ token: async () => "tok-synthetic", fetchImpl: neverAnswers as never, log, sleep: async (ms) => { sleeps.push(ms); }, random: () => 0.5, requestTimeoutMs: 20 });
   const started = Date.now();
-  await assert.rejects(transport.get("/profile"), (e: unknown) => e instanceof GmailReadError && e.kind === "transient" && e.status === 0 && e.reason === "timeout");
+  // The transport's timeout timer does not keep the process alive by itself, and this fake request opens no socket.
+  // On Node 22 the test process would therefore end before the timeout fires; a real server always has work pending.
+  const keepAlive = setInterval(() => {}, 1000);
+  try {
+    await assert.rejects(transport.get("/profile"), (e: unknown) => e instanceof GmailReadError && e.kind === "transient" && e.status === 0 && e.reason === "timeout");
+  } finally { clearInterval(keepAlive); }
   assert.ok(Date.now() - started < 2000, "bounded by the ceiling, not by the socket");
   assert.equal(calls, 3, "the first attempt plus the two transient retries");
   assert.deepEqual(log.map((l) => l.status), [0, 0, 0], "each attempt is logged with status 0");

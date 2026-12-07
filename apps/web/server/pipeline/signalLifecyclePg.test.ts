@@ -20,7 +20,12 @@ let accB = "";
 let accA2 = "";
 
 async function wipe(): Promise<void> {
-  for (const t of ["thread_states", "sync_state"]) await admin.query(`DELETE FROM ${t} WHERE tenant_id IN ($1,$2)`, [TA, TB]);
+  // thread_states is a table from an early design that no migration creates any more: it exists only on older
+  // developer databases. Clean it where it exists, so this suite also runs on a freshly migrated database.
+  for (const t of ["thread_states", "sync_state"]) {
+    if ((await admin.query("SELECT to_regclass($1) AS t", [`public.${t}`])).rows[0].t === null) continue;
+    await admin.query(`DELETE FROM ${t} WHERE tenant_id IN ($1,$2)`, [TA, TB]);
+  }
   await admin.query(`DELETE FROM google_accounts WHERE tenant_id IN ($1,$2)`, [TA, TB]);
   await admin.query(`DELETE FROM users WHERE tenant_id IN ($1,$2)`, [TA, TB]);
   await admin.query(`DELETE FROM tenants WHERE id IN ($1,$2)`, [TA, TB]);

@@ -519,6 +519,9 @@ describe("Brief page only: story, suggested reply, the card's calendar day (rele
     // Without a readable total the ceiling is closed: no draft is asked for, and the page gets the calm "none" answer.
     resetGlobalSpend(); seen.length = 0;
     const wasErr = console.error; console.error = () => {};
+    // Make the total unreadable here, whatever database the machine has: a fully migrated local database CAN be read,
+    // and this check used to pass only where the spend migration had never been applied.
+    await globalBudget(on.env, Date.now(), async () => { throw new Error("unreadable in this test"); });
     try {
       for (const c of (await canvas(on, "b")).situations) {
         const r = await handleVnextApi(req("POST", `/api/vnext/situations/${c.situationId}/suggested-reply`, "b", { asked: true }), on);

@@ -26,7 +26,7 @@
 
 ## Setup on your own machine
 
-Verified with Node 26, pnpm 11.1.3 and PostgreSQL 17 on macOS. Run everything from the repository root unless a
+Verified with Node 22 and 26, pnpm 11.1.3, and PostgreSQL 16 and 17, on macOS. Run everything from the repository root unless a
 step says otherwise.
 
 **1. Install.**

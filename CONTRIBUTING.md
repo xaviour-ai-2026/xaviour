@@ -19,7 +19,7 @@ Not sure where to start? Write to **christopher@xaviour.ai** or open an issue.
 
 ## Set up
 
-You need Node 26, pnpm 11 and (for the full app) PostgreSQL 17.
+You need Node 22 or newer, pnpm 11 and PostgreSQL 16 or newer (tested on Node 22 and 26, PostgreSQL 16 and 17).
 
 ```bash
 git clone https://github.com/xaviour-ai-2026/xaviour.git && cd xaviour
@@ -37,7 +37,9 @@ To run the full app against your own mailbox, follow [docs/SELF_HOSTING.md](docs
 
 ## Run the checks
 
-Run these before you open a pull request.
+Run these before you open a pull request. Some web tests use a real local database: create and migrate
+`xaviour_local` first (steps 1 to 3 of the [quick start](README.md#run-it-against-your-own-mailbox)). Five engine
+tests are skipped unless you also run `node vnext/tools/db-migrate-vnext-local.mjs`.
 
 | Where | Command | What it checks |
 |---|---|---|
